@@ -6,8 +6,8 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: novatech-powerbi
-    ports:
-      - "${PORT:-8080}:80"
+    expose:
+      - "80"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:80"]
