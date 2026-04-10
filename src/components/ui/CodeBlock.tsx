@@ -52,8 +52,12 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
   const mappedLanguage = languageMap[language.toLowerCase()] || 'plaintext'
 
   useEffect(() => {
-    if (codeRef.current) {
-      Prism.highlightElement(codeRef.current)
+    if (codeRef.current && typeof Prism !== 'undefined' && Prism.highlightElement) {
+      try {
+        Prism.highlightElement(codeRef.current)
+      } catch (e) {
+        console.warn('Prism highlight failed:', e)
+      }
     }
   }, [code, mappedLanguage])
 
