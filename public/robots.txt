@@ -1,0 +1,16 @@
+# robots.txt - NovaTech BI
+# https://novatech-bi.edu/robots.txt
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://novatech-bi.edu/sitemap.xml
+
+# Crawl rate
+Crawl-delay: 1
+
+# Disallow patterns (if needed in the future)
+# Disallow: /api/
+# Disallow: /admin/
+# Disallow: /private/

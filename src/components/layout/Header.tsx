@@ -45,7 +45,7 @@ export const Header = () => {
         </div>
 
         {/* Search */}
-        <div className="hidden md:block flex-1 max-w-md mx-8">
+        <div className="hidden md:block flex-1 max-w-md mx-8" role="search" aria-label="Buscar en la plataforma">
           <GlobalSearch />
         </div>
 
@@ -95,31 +95,52 @@ export const Header = () => {
                 'bg-gray-50 text-gray-400 hover:bg-novatech-primary hover:text-white shadow-sm'
               }`}
               title={lastSynced ? `Último guardado: ${new Date(lastSynced).toLocaleTimeString()}` : 'Guardar progreso'}
+              aria-label={syncStatus === 'success' ? 'Progreso guardado exitosamente' : 
+                         syncStatus === 'error' ? 'Error al guardar progreso' : 
+                         syncStatus === 'pending' ? 'Guardando progreso...' : 
+                         'Guardar progreso en la nube'}
+              aria-live="polite"
+              disabled={syncStatus === 'pending'}
             >
               {syncStatus === 'pending' ? (
-                <Loader size={18} className="animate-spin" />
+                <Loader size={18} className="animate-spin" aria-hidden="true" />
               ) : syncStatus === 'success' ? (
-                <Check size={18} />
+                <Check size={18} aria-hidden="true" />
               ) : syncStatus === 'error' ? (
-                <AlertCircle size={18} />
+                <AlertCircle size={18} aria-hidden="true" />
               ) : (
-                <Cloud size={18} />
+                <Cloud size={18} aria-hidden="true" />
               )}
             </button>
             
-            <div className="bg-novatech-primary text-white p-2 rounded-xl cursor-pointer hover:bg-novatech-secondary transition shadow-md">
-              <User size={18} />
-            </div>
+            <button 
+              className="bg-novatech-primary text-white p-2 rounded-xl hover:bg-novatech-secondary transition shadow-md"
+              aria-label="Perfil de usuario"
+            >
+              <User size={18} aria-hidden="true" />
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Load Session Modal */}
+      {/* Load Session Modal - Accessible */}
       {showLoadModal && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[100] backdrop-blur-sm p-4">
+        <div
+          className="fixed inset-0 bg-black/60 flex items-center justify-center z-[100] backdrop-blur-sm p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-title"
+          aria-describedby="modal-description"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setShowLoadModal(false)
+              setUserIdInput('')
+            }
+          }}
+        >
           <div className="bg-white rounded-2xl shadow-2xl p-6 max-w-md w-full border border-gray-100">
-            <h3 className="text-xl font-bold text-gray-900 mb-2">Cargar Sesión</h3>
-            <p className="text-sm text-gray-500 mb-6">
+            <h3 id="modal-title" className="text-xl font-bold text-gray-900 mb-2">Cargar Sesión</h3>
+            <p id="modal-description" className="text-sm text-gray-500 mb-6">
               Ingresa tu ID de usuario para recuperar tu progreso desde la nube.
             </p>
             <input
@@ -128,6 +149,8 @@ export const Header = () => {
               value={userIdInput}
               onChange={(e) => setUserIdInput(e.target.value)}
               className="w-full px-4 py-3 border border-gray-200 rounded-xl mb-6 text-gray-900 focus:ring-2 focus:ring-novatech-primary focus:border-transparent outline-none transition"
+              aria-label="ID de usuario"
+              autoFocus
             />
             <div className="flex gap-3 justify-end">
               <button
@@ -136,6 +159,7 @@ export const Header = () => {
                   setUserIdInput('')
                 }}
                 className="px-5 py-2.5 text-gray-500 font-bold hover:bg-gray-100 rounded-xl transition"
+                aria-label="Cancelar carga de sesión"
               >
                 Cancelar
               </button>
@@ -143,6 +167,7 @@ export const Header = () => {
                 onClick={handleLoadSession}
                 disabled={!userIdInput.trim()}
                 className="px-6 py-2.5 bg-novatech-primary text-white font-bold rounded-xl hover:bg-novatech-secondary disabled:opacity-50 shadow-lg shadow-novatech-primary/30 transition"
+                aria-label="Cargar datos de sesión"
               >
                 Cargar Datos
               </button>

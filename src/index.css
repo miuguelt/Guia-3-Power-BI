@@ -111,3 +111,183 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   background: #1f5673;
 }
+
+/* ============================================
+   PRISM.JS SYNTAX HIGHLIGHTING - TEMA NOVATECH
+   ============================================ */
+
+/* Tema oscuro personalizado para NovaTech */
+code[class*="language-"],
+pre[class*="language-"] {
+  color: #e2e8f0;
+  background: none;
+  font-family: 'Fira Code', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
+  font-size: 14px;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  word-wrap: normal;
+  line-height: 1.6;
+  tab-size: 2;
+  hyphens: none;
+}
+
+pre[class*="language-"] {
+  padding: 1.25rem;
+  margin: 0;
+  overflow: auto;
+  border-radius: 0;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+  background: #111827;
+}
+
+/* Tokens de sintaxis - Colores NovaTech */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.token.punctuation {
+  color: #9ca3af;
+}
+
+.token.namespace {
+  opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #F18F01;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #44BBA4;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: #A23B72;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: #2E86AB;
+}
+
+.token.function,
+.token.class-name {
+  color: #F18F01;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: #C73E1D;
+}
+
+.token.important,
+.token.bold {
+  font-weight: bold;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+.token.entity {
+  cursor: help;
+}
+
+/* Estilos específicos para SQL/DAX */
+.language-sql .token.keyword,
+.language-dax .token.keyword {
+  color: #2E86AB;
+  font-weight: 600;
+}
+
+.language-sql .token.function,
+.language-dax .token.function {
+  color: #F18F01;
+}
+
+.language-sql .token.string,
+.language-dax .token.string {
+  color: #44BBA4;
+}
+
+/* Estilos para Python/M Language */
+.language-python .token.keyword,
+.language-m .token.keyword {
+  color: #2E86AB;
+  font-weight: 600;
+}
+
+.language-python .token.function,
+.language-m .token.function {
+  color: #F18F01;
+}
+
+.language-python .token.string,
+.language-m .token.string {
+  color: #44BBA4;
+}
+
+.language-python .token.comment,
+.language-m .token.comment {
+  color: #6b7280;
+  font-style: italic;
+}
+
+/* Línea resaltada (opcional) */
+.line-highlight {
+  background: rgba(46, 134, 171, 0.15);
+  border-left: 3px solid #2E86AB;
+}
+
+/* Selección de texto */
+pre[class*="language-"]::selection,
+code[class*="language-"]::selection,
+pre[class*="language-"] *::selection,
+code[class*="language-"] *::selection {
+  background: rgba(46, 134, 171, 0.3);
+}
+
+/* Scrollbar para bloques de código */
+pre[class*="language-"]::-webkit-scrollbar {
+  height: 8px;
+}
+
+pre[class*="language-"]::-webkit-scrollbar-track {
+  background: #1f2937;
+  border-radius: 4px;
+}
+
+pre[class*="language-"]::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 4px;
+}
+
+pre[class*="language-"]::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}

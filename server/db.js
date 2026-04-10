@@ -3,7 +3,8 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const dbPath = path.join(__dirname, 'novatech_db.json')
+const dataDir = process.env.DATA_DIR || __dirname
+const dbPath = path.join(dataDir, 'novatech_db.json')
 
 class JsonDB {
   constructor(filePath) {

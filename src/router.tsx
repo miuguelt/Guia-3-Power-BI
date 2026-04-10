@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { Suspense, lazy } from 'react'
 import AppLayout from './components/layout/AppLayout'
 import { PageLoader } from './components/ui/PageLoader'
+import { ErrorBoundary } from './components/ErrorBoundary'
 
 // Eager load Home (landing page)
 import Home from './pages/Home'
@@ -47,9 +48,11 @@ const Analytics = lazy(() => import('./pages/Analytics'))
 const Favorites = lazy(() => import('./pages/Favorites'))
 const Leaderboard = lazy(() => import('./pages/Leaderboard'))
 
-// Wrapper for lazy components with loading state
+// Wrapper for lazy components with loading state and error boundary
 const LazyWrapper = ({ children }: { children: React.ReactNode }) => (
-  <Suspense fallback={<PageLoader />}>{children}</Suspense>
+  <ErrorBoundary>
+    <Suspense fallback={<PageLoader />}>{children}</Suspense>
+  </ErrorBoundary>
 )
 
 export const router = createBrowserRouter([

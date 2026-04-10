@@ -8,6 +8,10 @@ services:
     container_name: novatech-powerbi
     expose:
       - "80"
+    environment:
+      - API_URL=http://api:3001
+    depends_on:
+      - api
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:80"]
@@ -15,3 +19,23 @@ services:
       timeout: 10s
       retries: 3
       start_period: 40s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: novatech-api
+    ports:
+      - "3001:3001"
+    environment:
+      - DATA_DIR=/app/data
+      - NODE_ENV=production
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
