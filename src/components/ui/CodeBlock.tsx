@@ -13,13 +13,21 @@ const loadPrism = async () => {
     
     // Cargar lenguajes dinámicamente
     await Promise.all([
+      // @ts-ignore - prismjs components don't have type declarations
       import('prismjs/components/prism-sql'),
+      // @ts-ignore - prismjs components don't have type declarations
       import('prismjs/components/prism-powershell'),
+      // @ts-ignore - prismjs components don't have type declarations
       import('prismjs/components/prism-json'),
+      // @ts-ignore - prismjs components don't have type declarations
       import('prismjs/components/prism-javascript'),
+      // @ts-ignore - prismjs components don't have type declarations
       import('prismjs/components/prism-typescript'),
+      // @ts-ignore - prismjs components don't have type declarations
       import('prismjs/components/prism-markdown'),
+      // @ts-ignore - prismjs components don't have type declarations
       import('prismjs/components/prism-python'),
+      // @ts-ignore - prismjs components don't have type declarations
       import('prismjs/components/prism-bash')
     ])
     
