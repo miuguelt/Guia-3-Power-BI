@@ -1,17 +1,34 @@
 import { FC, useState, useEffect, useRef } from 'react'
 import { Copy, Check } from 'lucide-react'
 import { useToast } from './Toast'
-import Prism from 'prismjs'
 
-// Importar lenguajes de Prism
-import 'prismjs/components/prism-sql'
-import 'prismjs/components/prism-powershell'
-import 'prismjs/components/prism-json'
-import 'prismjs/components/prism-javascript'
-import 'prismjs/components/prism-typescript'
-import 'prismjs/components/prism-markdown'
-import 'prismjs/components/prism-python'
-import 'prismjs/components/prism-bash'
+// Prism se carga dinámicamente para evitar problemas de bundling
+let Prism: typeof import('prismjs') | null = null
+
+const loadPrism = async () => {
+  if (Prism) return Prism
+  try {
+    const prismModule = await import('prismjs')
+    Prism = prismModule.default || prismModule
+    
+    // Cargar lenguajes dinámicamente
+    await Promise.all([
+      import('prismjs/components/prism-sql'),
+      import('prismjs/components/prism-powershell'),
+      import('prismjs/components/prism-json'),
+      import('prismjs/components/prism-javascript'),
+      import('prismjs/components/prism-typescript'),
+      import('prismjs/components/prism-markdown'),
+      import('prismjs/components/prism-python'),
+      import('prismjs/components/prism-bash')
+    ])
+    
+    return Prism
+  } catch (e) {
+    console.warn('Failed to load Prism:', e)
+    return null
+  }
+}
 
 interface CodeBlockProps {
   code: string
@@ -52,12 +69,25 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
   const mappedLanguage = languageMap[language.toLowerCase()] || 'plaintext'
 
   useEffect(() => {
-    if (codeRef.current && typeof Prism !== 'undefined' && Prism.highlightElement) {
+    let mounted = true
+    
+    const highlight = async () => {
+      const prism = await loadPrism()
+      if (!mounted || !prism || !codeRef.current) return
+      
       try {
-        Prism.highlightElement(codeRef.current)
+        if (prism.highlightElement) {
+          prism.highlightElement(codeRef.current)
+        }
       } catch (e) {
         console.warn('Prism highlight failed:', e)
       }
+    }
+    
+    highlight()
+    
+    return () => {
+      mounted = false
     }
   }, [code, mappedLanguage])
 
