@@ -1,0 +1,16 @@
+id_empleado,nombre,departamento,cargo,salario_base,fecha_contratacion,antiguedad_anos,estado
+E001,Carlos Rodríguez,Ventas,Ejecutivo de Ventas,2800000,2019-03-15,5,Activo
+E002,Ana María López,Marketing,Coordinadora de Marketing,3200000,2018-07-01,6,Activo
+E003,Juan Pablo Gómez,IT,Desarrollador Senior,4500000,2017-11-20,7,Activo
+E004,Laura Martínez,Finanzas,Analista Financiero,3500000,2020-01-10,4,Activo
+E005,Diego Hernández,Ventas,Gerente de Ventas,5500000,2016-05-25,8,Activo
+E006,María José Silva,RRHH,Especialista de Talento,3000000,2021-09-01,3,Activo
+E007,Andrés Torres,Operaciones,Supervisor de Logística,2600000,2020-04-18,4,Activo
+E008,Catalina Ruiz,Marketing,Diseñadora Gráfica,2400000,2022-02-14,2,Activo
+E009,Sebastián Vargas,IT,Administrador de Sistemas,4800000,2015-08-30,9,Activo
+E010,Valentina Castro,Finanzas,Contadora Senior,3100000,2019-12-01,5,Activo
+E011,Matías Rojas,Ventas,Ejecutivo de Ventas,2650000,2021-06-22,3,Activo
+E012,Isabella Morales,RRHH,Asistente de RRHH,1950000,2023-01-15,1,Activo
+E013,Nicolás Pérez,Operaciones,Coordinador de Almacén,2250000,2020-08-05,4,Activo
+E014,Valeria González,Marketing,Community Manager,2100000,2022-11-10,2,Activo
+E015,Daniel Muñoz,IT,Soporte Técnico,1900000,2023-03-20,1,Activo

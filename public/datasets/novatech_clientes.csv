@@ -1,0 +1,16 @@
+ID_Cliente,Nombre_Cliente,Tipo_Cliente,Sector,Fecha_Registro
+C001,Tecnologia Global S.A.,Corporativo,Tecnologia,2022-03-15
+C002,Consultora ABC,PYME,Servicios,2023-01-20
+C003,Universidad Nacional,Institucion,Educacion,2021-08-10
+C004,StartUp Innovadora,PYME,Tecnologia,2023-06-05
+C005,Banco del Futuro,Corporativo,Financiero,2020-11-30
+C006,Clinica Salud Total,Institucion,Salud,2022-09-12
+C007,Despacho Legal Perez,PYME,Servicios Legales,2023-02-28
+C008,Retail Max S.A.,Corporativo,Retail,2021-05-18
+C009,Consultorio Dental SM,PYME,Salud,2022-07-22
+C010,Fabrica Metales SA,Corporativo,Manufactura,2020-03-08
+C011,Colegio Elite,Institucion,Educacion,2023-04-15
+C012,Agencia Marketing Pro,PYME,Marketing,2022-11-20
+C013,Hospital Central,Institucion,Salud,2021-01-25
+C014,Constructora Horizonte,Corporativo,Construccion,2020-09-14
+C015,Restaurante Gourmet,PYME,Alimentos,2023-08-30

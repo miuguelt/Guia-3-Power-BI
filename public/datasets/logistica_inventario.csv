@@ -1,0 +1,16 @@
+id_producto,nombre_producto,categoria,stock_actual,stock_minimo,stock_maximo,ubicacion_almacen,costo_unitario,valor_total_stock,rotacion_mensual
+P1001,Laptop Dell XPS 15,Computadores,45,20,100,Zona A1,4500000,202500000,12
+P1002,Monitor LG 27" 4K,Periféricos,78,30,150,Zona B2,1200000,93600000,15
+P1003,Teclado Mecánico Keychron,Periféricos,156,50,300,Zona B1,350000,54600000,22
+P1004,Mouse Logitech MX Master,Periféricos,203,75,400,Zona B1,280000,56840000,28
+P1005,Webcam Logitech C920,Accesorios,89,40,200,Zona C3,450000,40050000,14
+P1006,Audífonos Sony WH-1000XM4,Accesorios,67,25,120,Zona C2,1200000,80400000,8
+P1007,Hub USB-C Anker,Accesorios,234,100,500,Zona C1,150000,35100000,35
+P1008,Silla Ergonómica Secretlab,Muebles,23,10,50,Zona D1,2800000,64400000,3
+P1009,Escritorio Ajustable Flexispot,Muebles,31,15,60,Zona D2,1900000,58900000,4
+P1010,Lampara LED BenQ,Accesorios,145,60,250,Zona C2,250000,36250000,18
+P1011,CPU Cooler Noctua,Componentes,89,40,180,Zona E1,320000,28480000,12
+P1012,SSD Samsung 1TB,Componentes,112,50,220,Zona E2,450000,50400000,20
+P1013,RAM Corsair 32GB DDR5,Componentes,76,30,150,Zona E3,520000,39520000,14
+P1014,Fuente de Poder 750W 80 Plus,Componentes,54,25,100,Zona E4,380000,20520000,9
+P1015,Case NZXT H510,Muebles,38,15,80,Zona D3,220000,8360000,6

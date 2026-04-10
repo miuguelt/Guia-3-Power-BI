@@ -1,0 +1,1 @@
+export { ModuleHero } from './ModuleHero'

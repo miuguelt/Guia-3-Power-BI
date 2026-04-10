@@ -1,0 +1,1574 @@
+﻿Guía de Aprendizaje: Análisis de Datos y Business Intelligence con Power BI 
+Nivel: Intermedio (Desde Cero hasta DAX Avanzado) 
+Institución: Servicio Nacional de Aprendizaje (SENA) - Estilo 
+Módulo 1: Introducción a Power BI y Conceptos Fundamentales 
+1.1. ¿Qué es Power BI? 
+Power BI 
+ es una suite de herramientas de análisis de negocios de Microsoft que permite conectar, transformar, modelar y visualizar datos para crear informes interactivos y cuadros de mando (dashboards)  
+1 
+. Su objetivo principal es convertir datos sin procesar en información coherente, visualmente inmersiva e interactiva. 
+La suite se compone de tres elementos principales que trabajan de forma integrada: 
+Componente 
+Descripción 
+Uso Principal 
+Power BI Desktop 
+Aplicación de escritorio gratuita para Windows. 
+Conexión, transformación, modelado y creación de informes. 
+Power BI Service 
+Servicio basado en la nube (SaaS). 
+Publicación, colaboración, compartición y creación de dashboards. 
+Power BI Mobile 
+Aplicaciones para dispositivos móviles (iOS, Android, Windows). 
+Visualización y consumo de informes y dashboards. 
+1.2. Instalación y Configuración Inicial 
+Para comenzar, debe instalar  
+Power BI Desktop 
+. Se recomienda descargarlo desde la Microsoft Store para asegurar actualizaciones automáticas. 
+Una vez instalado, la interfaz de Power BI Desktop se divide en áreas clave, como se ilustra en la  
+Figura 1.1 
+. 
+Figura 1.1: Interfaz de Power BI Desktop 
+  
+Las tres vistas principales para el desarrollo son: 
+Vista de Informe (Report View): 
+ Donde se crean las visualizaciones y se diseña el informe final. 
+Vista de Datos (Data View): 
+ Permite inspeccionar los datos de las tablas cargadas. 
+Vista de Modelo (Model View): 
+ Donde se gestionan las relaciones entre las tablas. 
+1.3. Conexión y Carga de Datos 
+Power BI puede conectarse a cientos de fuentes de datos. El proceso de conexión es el primer paso para cualquier análisis. 
+Ejemplo Práctico 1: Carga de datos de ventas desde un archivo CSV 
+Para este ejercicio, utilizaremos el archivo  
+Sales.csv 
+ (simulando un sistema de punto de venta). 
+Pasos: 
+En la pestaña  
+Inicio 
+, haga clic en  
+Obtener datos 
+ y seleccione  
+Texto/CSV 
+. 
+Seleccione el archivo  
+Sales.csv 
+. 
+En la ventana de vista previa, haga clic en  
+Cargar 
+ si los datos se ven correctos, o en  
+Transformar datos 
+ para abrir el Editor de Power Query. 
+1.4. Transición de Excel a Power BI: La Perspectiva del Principiante 
+Para un usuario acostumbrado a Excel, la transición a Power BI puede parecer compleja, pero se basa en conceptos familiares con una estructura más robusta para el análisis de datos. 
+Concepto en Excel 
+Equivalente en Power BI 
+Diferencia Clave 
+Hoja de Cálculo 
+Tabla 
+ (en el Modelo de Datos) 
+En Power BI, las tablas están relacionadas; no se trabaja en celdas individuales. 
+Fórmulas de Celda 
+Columnas Calculadas 
+ (DAX) 
+Se aplican a toda la columna, no a una celda específica. 
+Fórmulas de Agregación 
+Medidas 
+ (DAX) 
+Las Medidas son dinámicas y se recalculan según el contexto de filtro (visualizaciones). 
+Tablas Dinámicas 
+Visualizaciones 
+ (Gráficos, Tablas, Matrices) 
+Las visualizaciones son más interactivas y están conectadas a un modelo de datos central. 
+Power Query (en Excel) 
+Power Query Editor (en Power BI) 
+Es la misma herramienta, pero en Power BI es el paso obligatorio antes de modelar. 
+El Flujo de Trabajo Mental: 
+En Excel: 
+ Se enfoca en la  
+celda 
+ y la  
+fórmula 
+ para obtener un resultado estático. 
+En Power BI: 
+ Se enfoca en el  
+Modelo de Datos 
+ y la  
+Medida 
+ para obtener un resultado dinámico y reutilizable. 
+Recomendación para Principiantes: 
+ Comience tratando cada hoja de cálculo de Excel como una  
+Tabla 
+ separada. Utilice Power Query para asegurar que cada tabla tenga un formato limpio (sin filas de encabezado extra o totales) antes de cargarlas. El verdadero poder de Power BI reside en la creación de  
+relaciones 
+ entre estas tablas, algo que no se hace de forma nativa en una hoja de cálculo simple. 
+Módulo 2: Transformación y Modelado de Datos (Power Query) 
+Power BI puede conectarse a cientos de fuentes de datos. El proceso de conexión es el primer paso para cualquier análisis. 
+Ejemplo Práctico 1: Carga de datos de ventas desde un archivo CSV 
+Para este ejercicio, utilizaremos el archivo  
+Sales.csv 
+ (simulando un sistema de punto de venta). 
+Pasos: 
+En la pestaña  
+Inicio 
+, haga clic en  
+Obtener datos 
+ y seleccione  
+Texto/CSV 
+. 
+Seleccione el archivo  
+Sales.csv 
+. 
+En la ventana de vista previa, haga clic en  
+Cargar 
+ si los datos se ven correctos, o en  
+Transformar datos 
+ para abrir el Editor de Power Query. 
+Módulo 2: Transformación y Modelado de Datos (Power Query) 
+2.1. Introducción a Power Query Editor 
+El  
+Editor de Power Query 
+ es una herramienta fundamental para la preparación de datos. Permite limpiar, remodelar y combinar datos antes de cargarlos en el modelo de Power BI. 
+Figura 2.1: Editor de Power Query 
+  
+Cada acción realizada en el Editor de Power Query se registra como un  
+Paso Aplicado 
+ (a la derecha), lo que permite que el proceso sea reproducible y auditable. 
+2.2. Limpieza y Transformación de Datos 
+La calidad de los datos es crucial. Las transformaciones comunes incluyen: 
+Cambio de Tipos de Datos: 
+ Asegurar que las columnas numéricas sean números y las fechas sean fechas. 
+Eliminación de Columnas: 
+ Remover columnas innecesarias para optimizar el rendimiento. 
+División de Columnas: 
+ Separar una columna (ej. Nombre Completo) en varias (Nombre, Apellido). 
+Ejemplo Práctico 2: Transformación de datos de inventario 
+Utilizaremos la tabla  
+Products.csv 
+. Suponga que la columna  
+UnitPrice 
+ se cargó como texto. 
+Pasos: 
+Abra el Editor de Power Query. 
+Seleccione la columna  
+UnitPrice 
+. 
+En la pestaña  
+Transformar 
+, haga clic en  
+Tipo de datos 
+ y seleccione  
+Número decimal 
+. 
+Haga clic en  
+Cerrar y Aplicar 
+ para guardar los cambios. 
+2.3. Modelado de Datos: El Poder del Esquema Estrella 
+El  
+Modelado de Datos 
+ es el proceso de definir las relaciones entre las tablas para que los cálculos y las visualizaciones funcionen correctamente. El esquema más recomendado en Power BI es el  
+Esquema Estrella 
+. 
+Utilidad y Alcances del Esquema Estrella 
+El Esquema Estrella organiza los datos en dos tipos de tablas: 
+Tablas de Hechos (Fact Tables): 
+ Contienen los datos transaccionales o las métricas que se desean analizar (ej.  
+Sales.csv 
+). Son largas y delgadas, y contienen las claves para relacionarse con las dimensiones. 
+Tablas de Dimensión (Dimension Tables): 
+ Contienen los atributos descriptivos que se utilizan para filtrar, agrupar y segmentar las métricas (ej.  
+Customers.csv 
+,  
+Products.csv 
+). Son cortas y anchas. 
+Característica 
+Utilidad en Power BI 
+Simplicidad 
+Facilita la comprensión del modelo y la navegación de los datos por parte del usuario. 
+Rendimiento 
+Optimiza el motor de Power BI (VertiPaq) para realizar cálculos DAX y agregaciones de forma extremadamente rápida. 
+Flexibilidad 
+Permite que las medidas DAX se filtren correctamente por cualquier atributo de las dimensiones (ej. Ventas por Ciudad, por Categoría de Producto, por Fecha). 
+Mantenimiento 
+Reduce la redundancia de datos, ya que los atributos descriptivos se almacenan una sola vez en las dimensiones. 
+Alcance: 
+ El Esquema Estrella es la base para el  
+Análisis Dimensional 
+. Sin un modelo bien estructurado, las fórmulas DAX más avanzadas (como  
+CALCULATE 
+) no funcionarán correctamente, y las visualizaciones mostrarán resultados erróneos. 
+Ejemplo Práctico 3: Creación de un modelo de datos (Esquema Estrella) 
+Cargue las tablas  
+Sales.csv 
+ (Hechos),  
+Customers.csv 
+ (Dimensión) y  
+Products.csv 
+ (Dimensión). 
+Pasos: 
+Vaya a la  
+Vista de Modelo 
+ (tercer icono a la izquierda). 
+Power BI intentará detectar relaciones automáticamente. Verifique que existan las siguientes relaciones: 
+Sales[CustomerID] 
+ se relaciona con  
+Customers[CustomerID] 
+ (Relación Uno a Muchos: 1 a *). 
+Sales[ProductID] 
+ se relaciona con  
+Products[ProductID] 
+ (Relación Uno a Muchos: 1 a *). 
+Figura 2.2: Vista de Modelo de Datos (Esquema Estrella) 
+  
+Ejercicio Guiado 3: Validación del Modelo 
+Objetivo: 
+ Demostrar que el modelo Estrella permite filtrar datos de hechos por atributos de dimensión. 
+Instrucciones: 
+Vaya a la  
+Vista de Informe 
+. 
+Cree un visual de  
+Matriz 
+. 
+Arrastre el campo  
+Category 
+ (de la tabla  
+Products 
+) a las  
+Filas 
+. 
+Arrastre la medida  
+Total Ventas 
+ (que ya debe haber creado en el Módulo 4) a los  
+Valores 
+. 
+Interpretación: 
+ Si el modelo está correcto, la matriz mostrará el total de ventas segmentado por cada categoría de producto. Esto es posible porque la relación  
+Products (1) -> Sales (*) 
+ permite que el filtro de la dimensión fluya hacia la tabla de hechos. Si la relación no existiera, el total de ventas sería el mismo para todas las categorías. 
+Desafío: 
+ Intente arrastrar el campo  
+City 
+ (de la tabla  
+Customers 
+) a las  
+Filas 
+ de la misma matriz. ¿Funciona? Sí, porque la tabla  
+Sales 
+ está en el centro, conectando ambas dimensiones. Este es el principal alcance del Esquema Estrella. 
+-## Módulo 3: Fundamentos de Visualización de Datos 
+3.1. Tipos de Visualizaciones y Buenas Prácticas 
+La elección de la visualización es crucial para comunicar el mensaje correcto. Una mala elección puede llevar a interpretaciones erróneas de los datos. 
+Tipo de Gráfico 
+Propósito Principal 
+Buenas Prácticas 
+Gráfico de Barras/Columnas 
+Comparación de valores entre categorías. 
+Usar barras horizontales para nombres largos de categorías. 
+Gráfico de Líneas 
+Mostrar tendencias a lo largo del tiempo. 
+Usar solo cuando el eje X es una serie temporal continua. 
+Gráfico Circular/Anillo 
+Mostrar la proporción de un todo. 
+Evitar más de 5 categorías; usar etiquetas de datos claras. 
+Gráfico de Dispersión 
+Mostrar la relación entre dos variables numéricas. 
+Útil para identificar correlaciones y valores atípicos (outliers). 
+Matriz/Tabla 
+Mostrar datos detallados o resumidos en formato tabular. 
+Usar para datos que requieren precisión, no para tendencias generales. 
+3.2. Diseño de Informes Efectivos y Ejemplos Prácticos 
+Un informe efectivo debe ser claro, conciso y responder a preguntas de negocio. 
+Principios de Diseño: 
+Jerarquía Visual: 
+ Coloque los elementos más importantes (KPIs) en la parte superior izquierda. 
+Consistencia: 
+ Use la misma paleta de colores y fuentes. 
+Interactividad: 
+ Utilice segmentadores (Slicers) para permitir al usuario filtrar los datos. 
+Ejemplo Práctico 4: Análisis de Tendencia y Distribución 
+Objetivo: 
+ Visualizar la tendencia de ventas a lo largo del tiempo y la distribución de ventas por región. 
+Paso a Paso: 
+Asegúrese de tener la medida  
+Total Ventas 
+ creada (Módulo 4). 
+Seleccione el visual  
+Gráfico de Líneas 
+. 
+Arrastre el campo  
+OrderDate 
+ (de la tabla Sales) al eje  
+Eje X 
+. 
+Arrastre la medida  
+Total Ventas 
+ al eje  
+Eje Y 
+. 
+Seleccione el visual  
+Gráfico de Barras Apiladas 
+. 
+Arrastre el campo  
+Region 
+ (de la tabla Customers) al eje  
+Eje X 
+. 
+Arrastre la medida  
+Total Ventas 
+ al eje  
+Eje Y 
+. 
+Ejercicio Guiado 3: Comparación de Categorías 
+Objetivo: 
+ Crear un gráfico que compare el  
+Total Ventas 
+ y el  
+Precio Promedio Producto 
+ por  
+Category 
+. 
+Instrucciones: 
+Cree un  
+Gráfico de Columnas Agrupadas 
+. 
+Arrastre el campo  
+Category 
+ (de la tabla Products) al eje  
+Eje X 
+. 
+Arrastre la medida  
+Total Ventas 
+ al eje  
+Eje Y de Columna 
+. 
+Arrastre la medida  
+Precio Promedio Producto 
+ al eje  
+Eje Y de Línea 
+ (para crear un gráfico combinado). 
+Módulo 4: Introducción al Lenguaje DAX (Data Analysis Expressions) 
+4.1. Conceptos Fundamentales y Creación de Medidas Sencillas 
+DAX (Data Analysis Expressions) 
+ es el lenguaje de fórmulas utilizado en Power BI. Se utiliza para crear  
+Medidas 
+ (cálculos dinámicos) y  
+Columnas Calculadas 
+ (cálculos estáticos). 
+Paso a Paso: Creación de una Medida Simple (Agregación) 
+Selección: 
+ En la pestaña  
+Inicio 
+ de Power BI Desktop, haga clic en  
+Nueva medida 
+. 
+Fórmula: 
+ En la barra de fórmulas, escriba la definición de la medida. 
+Figura 4.1: Creación de una Medida DAX Sencilla 
+
+ 
+[Image failed to load: Creación de una Medida DAX Sencilla] 
+Funciones de Agregación (El Inicio de DAX) 
+Estas funciones operan sobre una columna y devuelven un único valor. 
+Función 
+Descripción 
+Ejemplo 
+SUM(<columna>) 
+Suma todos los números de una columna. 
+Total Ventas = SUM(Sales[SalesAmount]) 
+AVERAGE(<columna>) 
+Calcula el promedio de los valores. 
+Precio Promedio = AVERAGE(Products[UnitPrice]) 
+COUNTROWS(<table>) 
+Cuenta el número de filas en una tabla. 
+Total Transacciones = COUNTROWS(Sales) 
+Ejercicio Guiado 1: Calcular el Total de Ventas y el Promedio de Precio 
+Haga clic derecho en la tabla  
+Sales 
+ y seleccione  
+Nueva medida 
+. 
+Escriba la fórmula para el Total de Ventas. 
+Total 
+  
+Ventas 
+  
+= 
+  
+SUM 
+( 
+Sales[SalesAmount] 
+) 
+Cree otra medida para el Precio Promedio. 
+Precio 
+  
+Promedio 
+  
+Producto 
+  
+= 
+  
+AVERAGE 
+( 
+Products[UnitPrice] 
+) 
+4.2. Creación e Interpretación de Indicadores Clave de Rendimiento (KPIs) 
+Los KPIs son medidas que se comparan con un objetivo. Para crearlos, necesitamos dos componentes DAX: el  
+Valor Base 
+ (la métrica a medir) y el  
+Objetivo 
+ (la meta a alcanzar). 
+Flujo de Creación de un KPI (Paso a Paso) 
+1. Creación de la Medida de Objetivo (DAX) 
+El objetivo debe ser una medida DAX. Puede ser un valor fijo (una meta establecida) o un cálculo dinámico (basado en el rendimiento histórico). 
+Tipo de Objetivo 
+Ejemplo DAX (Sistema) 
+Explicación del Campo 
+Fijo 
+ (Meta Estática) 
+Objetivo Ventas Fijo = 50000 
+ (Ventas) 
+Se utiliza cuando la meta es un valor predefinido por la gerencia. 
+Fijo 
+ (Meta Estática) 
+Objetivo Tasa Error = 0.02 
+ (Calidad) 
+Meta de que la tasa de error no supere el 2%. 
+Dinámico 
+ (Basado en Datos) 
+Objetivo Ventas Dinamico = AVERAGEX(ALL(Sales), Sales[SalesAmount]) * 1.10 
+ (Ventas) 
+Se utiliza cuando la meta se basa en el rendimiento pasado (ej. 10% más que el promedio histórico). 
+Dinámico 
+ (Basado en Datos) 
+Objetivo Rotacion Inventario = CALCULATE(AVERAGE('Inventario'[Rotacion]), ALL('Inventario')) 
+ (Inventario) 
+Meta basada en el promedio de rotación de inventario de todos los tiempos. 
+Paso a Paso General para Crear la Medida de Objetivo: 
+Ubicación: 
+ En Power BI Desktop, vaya a la pestaña  
+Inicio 
+. 
+Acción: 
+ Haga clic en el botón  
+Nueva medida 
+. 
+Fórmula: 
+ En la barra de fórmulas, escriba la definición de la medida. 
+Ejemplo Visual (Paso 3): 
+
+La fórmula para un objetivo fijo se ve así en la barra de fórmulas: 
+Objetivo 
+  
+Ventas 
+  
+Fijo 
+  
+= 
+  
+50000 
+Figura 4.3: Creación de la Medida de Objetivo Fijo 
+
+ 
+[Image failed to load: Creación de la Medida de Objetivo Fijo] 
+Confirmación: 
+ Presione  
+Enter 
+. La medida aparecerá en el panel  
+Campos 
+ y estará lista para ser usada en el visual KPI. 
+2. Inserción y Configuración del Visual KPI 
+El visual KPI de Power BI combina el valor, el objetivo y la tendencia en un solo elemento visual. 
+Campo del Visual KPI 
+Origen del Dato 
+Descripción 
+Valor 
+Medida principal (ej.  
+Total Ventas 
+) 
+El número que se está midiendo. 
+Objetivo 
+Medida de objetivo (ej.  
+Objetivo Ventas Fijo 
+) 
+La meta contra la que se compara el valor. 
+Tendencia 
+Campo de tiempo (ej.  
+OrderDate 
+) 
+Permite al visual mostrar una gráfica de línea que indica el rendimiento a lo largo del tiempo. 
+Paso a Paso para Insertar el KPI: 
+En el panel  
+Visualizaciones 
+, haga clic en el icono del visual  
+KPI 
+. 
+Arrastre las medidas y el campo de tiempo a los campos correspondientes (Valor, Objetivo, Tendencia). 
+Figura 4.2: Configuración del Visual KPI 
+
+ 
+[Image failed to load: Configuración del Visual KPI] 
+3. Interpretación y Ajuste de la Dirección del Objetivo 
+El KPI utiliza un semáforo de color para indicar el cumplimiento. La  
+dirección del objetivo 
+ es crucial para la interpretación correcta. 
+Ajuste de la Dirección (Paso a Paso): 
+Vaya al panel  
+Formato 
+ (el icono del pincel). 
+Expanda la sección  
+Indicador de Objetivo 
+. 
+Defina la dirección: 
+"Alto es bueno" 
+ (Por defecto, para Ventas, Ganancias). 
+"Bajo es bueno" 
+ (Para Costos, Descuentos, Tasa de Error). 
+Ejercicio Guiado 2: KPI de Margen de Descuento (Práctica de Interpretación) 
+Objetivo: 
+ Crear un KPI para monitorear el promedio de descuento aplicado, con un objetivo máximo del 10%. 
+Instrucciones: 
+Medida de Valor: 
+  
+Descuento Promedio = AVERAGE(Sales[Discount]) 
+Medida de Objetivo: 
+  
+Objetivo Descuento = 0.10 
+Visualización: 
+ Cree el visual KPI con estas medidas. 
+Desafío de Interpretación: 
+ En la configuración, defina  
+"Bajo es bueno" 
+ para que el KPI se ponga verde si el descuento promedio es menor al 10%. 
+4.3. La Función  
+CALCULATE 
+ (El Corazón de DAX) 
+Contexto de Fila vs. Contexto de Filtro: 
+Contexto de Fila: 
+ Es el entorno de cálculo que evalúa una fórmula fila por fila (usado en Columnas Calculadas). 
+Contexto de Filtro: 
+ Es el conjunto de filtros aplicados a los datos por las visualizaciones. 
+La función  
+CALCULATE 
+ es la más importante en DAX porque permite  
+modificar el Contexto de Filtro 
+  
+2 
+. 
+CALCULATE 
+( 
+< 
+expresión 
+> 
+,  
+< 
+filtro1 
+> 
+,  
+< 
+filtro2 
+> 
+, ...) 
+Ejemplo Práctico 5: Calcular las Ventas del Año Anterior 
+Ventas 
+  
+Año 
+  
+Anterior 
+  
+= 
+  
+CALCULATE 
+( 
+     
+[Total Ventas] 
+, 
+     
+SAMEPERIODLASTYEAR 
+( 
+'Sales'[OrderDate] 
+) 
+) 
+[Total Ventas] 
+ es la expresión a evaluar. 
+SAMEPERIODLASTYEAR('Sales'[OrderDate]) 
+ es el filtro que modifica el contexto, forzando a Power BI a mirar las ventas del año anterior. 
+Figura 4.4: Creación de la Medida Ventas Año Anterior (CALCULATE) 
+
+ 
+[Image failed to load: Creación de la Medida Ventas Año Anterior (CALCULATE)] 
+Módulo 5: Análisis de Datos Avanzado con DAX 
+Ejercicio Guiado 4: KPI de Margen de Descuento 
+Objetivo: 
+ Crear un KPI para monitorear el promedio de descuento aplicado, con un objetivo máximo del 10%. 
+Instrucciones: 
+Crear la Medida de Descuento Promedio (DAX): 
+Descuento 
+  
+Promedio 
+  
+= 
+  
+AVERAGE 
+( 
+Sales[Discount] 
+) 
+Crear la Medida de Objetivo de Descuento (DAX): 
+Objetivo 
+  
+Descuento 
+  
+= 
+  
+0.10 
+Cree un visual  
+KPI 
+ utilizando  
+Descuento Promedio 
+ como  
+Valor 
+ y  
+Objetivo Descuento 
+ como  
+Objetivo 
+. 
+Análisis: 
+ Dado que un descuento menor es mejor, en la configuración del visual KPI, deberá invertir la dirección del objetivo para que el color verde se muestre cuando el valor esté  
+por debajo 
+ del objetivo. 
+Módulo 4: Introducción al Lenguaje DAX (Data Analysis Expressions) 
+4.1. Conceptos Fundamentales y Creación de Medidas Sencillas 
+DAX (Data Analysis Expressions) 
+ es el lenguaje de fórmulas utilizado en Power BI. Se utiliza para crear  
+Medidas 
+ (cálculos dinámicos) y  
+Columnas Calculadas 
+ (cálculos estáticos). 
+Paso a Paso: Creación de una Medida Simple (Agregación) 
+Selección: 
+ En la pestaña  
+Inicio 
+ de Power BI Desktop, haga clic en  
+Nueva medida 
+. 
+Fórmula: 
+ En la barra de fórmulas, escriba la definición de la medida. 
+Figura 4.1: Creación de una Medida DAX Sencilla 
+
+ 
+[Image failed to load: Creación de una Medida DAX Sencilla] 
+Funciones de Agregación (El Inicio de DAX) 
+Estas funciones operan sobre una columna y devuelven un único valor. 
+Función 
+Descripción 
+Ejemplo 
+SUM(<columna>) 
+Suma todos los números de una columna. 
+Total Ventas = SUM(Sales[SalesAmount]) 
+AVERAGE(<columna>) 
+Calcula el promedio de los valores. 
+Precio Promedio = AVERAGE(Products[UnitPrice]) 
+COUNTROWS(<table>) 
+Cuenta el número de filas en una tabla. 
+Total Transacciones = COUNTROWS(Sales) 
+Ejercicio Guiado 1: Calcular el Total de Ventas y el Promedio de Precio 
+Haga clic derecho en la tabla  
+Sales 
+ y seleccione  
+Nueva medida 
+. 
+Escriba la fórmula para el Total de Ventas. 
+Total 
+  
+Ventas 
+  
+= 
+  
+SUM 
+( 
+Sales[SalesAmount] 
+) 
+Cree otra medida para el Precio Promedio. 
+Precio 
+  
+Promedio 
+  
+Producto 
+  
+= 
+  
+AVERAGE 
+( 
+Products[UnitPrice] 
+) 
+4.2. Creación e Interpretación de Indicadores Clave de Rendimiento (KPIs) 
+Los KPIs son medidas que se comparan con un objetivo. Para crearlos, necesitamos dos componentes DAX: el  
+Valor Base 
+ (la métrica a medir) y el  
+Objetivo 
+ (la meta a alcanzar). 
+Flujo de Creación de un KPI (Paso a Paso) 
+1. Creación de la Medida de Objetivo (DAX) 
+El objetivo debe ser una medida DAX. Puede ser un valor fijo (una meta establecida) o un cálculo dinámico (basado en el rendimiento histórico). 
+Tipo de Objetivo 
+Ejemplo DAX (Sistema) 
+Explicación del Campo 
+Fijo 
+ (Meta Estática) 
+Objetivo Ventas Fijo = 50000 
+ (Ventas) 
+Se utiliza cuando la meta es un valor predefinido por la gerencia. 
+Fijo 
+ (Meta Estática) 
+Objetivo Tasa Error = 0.02 
+ (Calidad) 
+Meta de que la tasa de error no supere el 2%. 
+Dinámico 
+ (Basado en Datos) 
+Objetivo Ventas Dinamico = AVERAGEX(ALL(Sales), Sales[SalesAmount]) * 1.10 
+ (Ventas) 
+Se utiliza cuando la meta se basa en el rendimiento pasado (ej. 10% más que el promedio histórico). 
+Dinámico 
+ (Basado en Datos) 
+Objetivo Rotacion Inventario = CALCULATE(AVERAGE('Inventario'[Rotacion]), ALL('Inventario')) 
+ (Inventario) 
+Meta basada en el promedio de rotación de inventario de todos los tiempos. 
+Paso a Paso General para Crear la Medida de Objetivo: 
+Ubicación: 
+ En Power BI Desktop, vaya a la pestaña  
+Inicio 
+. 
+Acción: 
+ Haga clic en el botón  
+Nueva medida 
+. 
+Fórmula: 
+ En la barra de fórmulas, escriba la definición de la medida. 
+Ejemplo Visual (Paso 3): 
+
+La fórmula para un objetivo fijo se ve así en la barra de fórmulas: 
+Objetivo 
+  
+Ventas 
+  
+Fijo 
+  
+= 
+  
+50000 
+Figura 4.3: Creación de la Medida de Objetivo Fijo 
+
+ 
+[Image failed to load: Creación de la Medida de Objetivo Fijo] 
+Confirmación: 
+ Presione  
+Enter 
+. La medida aparecerá en el panel  
+Campos 
+ y estará lista para ser usada en el visual KPI. 
+2. Inserción y Configuración del Visual KPI 
+El visual KPI de Power BI combina el valor, el objetivo y la tendencia en un solo elemento visual. 
+Campo del Visual KPI 
+Origen del Dato 
+Descripción 
+Valor 
+Medida principal (ej.  
+Total Ventas 
+) 
+El número que se está midiendo. 
+Objetivo 
+Medida de objetivo (ej.  
+Objetivo Ventas Fijo 
+) 
+La meta contra la que se compara el valor. 
+Tendencia 
+Campo de tiempo (ej.  
+OrderDate 
+) 
+Permite al visual mostrar una gráfica de línea que indica el rendimiento a lo largo del tiempo. 
+Paso a Paso para Insertar el KPI: 
+En el panel  
+Visualizaciones 
+, haga clic en el icono del visual  
+KPI 
+. 
+Arrastre las medidas y el campo de tiempo a los campos correspondientes (Valor, Objetivo, Tendencia). 
+Figura 4.2: Configuración del Visual KPI 
+
+ 
+[Image failed to load: Configuración del Visual KPI] 
+3. Interpretación y Ajuste de la Dirección del Objetivo 
+El KPI utiliza un semáforo de color para indicar el cumplimiento. La  
+dirección del objetivo 
+ es crucial para la interpretación correcta. 
+Ajuste de la Dirección (Paso a Paso): 
+Vaya al panel  
+Formato 
+ (el icono del pincel). 
+Expanda la sección  
+Indicador de Objetivo 
+. 
+Defina la dirección: 
+"Alto es bueno" 
+ (Por defecto, para Ventas, Ganancias). 
+"Bajo es bueno" 
+ (Para Costos, Descuentos, Tasa de Error). 
+Ejercicio Guiado 2: KPI de Margen de Descuento (Práctica de Interpretación) 
+Objetivo: 
+ Crear un KPI para monitorear el promedio de descuento aplicado, con un objetivo máximo del 10%. 
+Instrucciones: 
+Medida de Valor: 
+  
+Descuento Promedio = AVERAGE(Sales[Discount]) 
+Medida de Objetivo: 
+  
+Objetivo Descuento = 0.10 
+Visualización: 
+ Cree el visual KPI con estas medidas. 
+Desafío de Interpretación: 
+ En la configuración, defina  
+"Bajo es bueno" 
+ para que el KPI se ponga verde si el descuento promedio es menor al 10%. 
+4.3. La Función  
+CALCULATE 
+ (El Corazón de DAX) 
+Contexto de Fila vs. Contexto de Filtro: 
+Contexto de Fila: 
+ Es el entorno de cálculo que evalúa una fórmula fila por fila (usado en Columnas Calculadas). 
+Contexto de Filtro: 
+ Es el conjunto de filtros aplicados a los datos por las visualizaciones. 
+La función  
+CALCULATE 
+ es la más importante en DAX porque permite  
+modificar el Contexto de Filtro 
+  
+2 
+. 
+CALCULATE 
+( 
+< 
+expresión 
+> 
+,  
+< 
+filtro1 
+> 
+,  
+< 
+filtro2 
+> 
+, ...) 
+Ejemplo Práctico 5: Calcular las Ventas del Año Anterior 
+Ventas 
+  
+Año 
+  
+Anterior 
+  
+= 
+  
+CALCULATE 
+( 
+     
+[Total Ventas] 
+, 
+     
+SAMEPERIODLASTYEAR 
+( 
+'Sales'[OrderDate] 
+) 
+) 
+[Total Ventas] 
+ es la expresión a evaluar. 
+SAMEPERIODLASTYEAR('Sales'[OrderDate]) 
+ es el filtro que modifica el contexto, forzando a Power BI a mirar las ventas del año anterior. 
+Figura 4.4: Creación de la Medida Ventas Año Anterior (CALCULATE) 
+
+ 
+[Image failed to load: Creación de la Medida Ventas Año Anterior (CALCULATE)] 
+Módulo 5: Análisis de Datos Avanzado con DAX### 4.1. ¿Qué es DAX? 
+DAX 
+ es el lenguaje de fórmulas utilizado en Power BI, Analysis Services y Power Pivot en Excel. Se utiliza para crear  
+Medidas 
+ (cálculos dinámicos) y  
+Columnas Calculadas 
+ (cálculos estáticos). 
+Conceptos Clave de DAX: 
+Contexto de Fila: 
+ Es el entorno de cálculo que evalúa una fórmula fila por fila. Se usa principalmente en  
+Columnas Calculadas 
+ y en funciones de iteración ( 
+SUMX 
+,  
+AVERAGEX 
+). 
+Contexto de Filtro: 
+ Es el conjunto de filtros aplicados a los datos antes de que se ejecute una medida. Este contexto es dinámico y cambia según las visualizaciones, segmentadores y filtros aplicados en el informe. 
+Figura 4.1: Creación de una Medida DAX 
+  
+4.2. Funciones DAX Fundamentales (Ejemplos Prácticos) 
+Funciones de Agregación 
+Estas funciones operan sobre una columna y devuelven un único valor. 
+Función 
+Descripción 
+Ejemplo 
+SUM(<columna>) 
+Suma todos los números de una columna. 
+Total Ventas = SUM(Sales[SalesAmount]) 
+AVERAGE(<columna>) 
+Calcula el promedio de los valores. 
+Precio Promedio = AVERAGE(Products[UnitPrice]) 
+COUNTROWS(<table>) 
+Cuenta el número de filas en una tabla. 
+Total Transacciones = COUNTROWS(Sales) 
+Ejercicio Guiado 1: Calcular el Total de Ventas y el Promedio de Precio 
+Haga clic derecho en la tabla  
+Sales 
+ y seleccione  
+Nueva medida 
+. 
+Escriba la fórmula para el Total de Ventas. 
+Cree otra medida para el Precio Promedio. 
+Funciones Lógicas 
+Se utilizan para crear condiciones y clasificaciones. 
+Ejercicio Guiado 2: Crear una columna para clasificar ventas como "Alta" o "Baja" 
+Haga clic derecho en la tabla  
+Sales 
+ y seleccione  
+Nueva columna 
+. 
+Escriba la siguiente fórmula (asumiendo que una venta alta es > $500). 
+4.3. La Función  
+CALCULATE 
+ (El Corazón de DAX) 
+La función  
+CALCULATE 
+ es la más importante en DAX. Evalúa una expresión en un contexto de filtro modificado  
+2 
+. 
+CALCULATE(<expresión>, <filtro1>, <filtro2>, ...) 
+Ejemplo Práctico 5: Calcular las Ventas del Año Anterior 
+Para realizar comparaciones temporales, necesitamos funciones de Inteligencia de Tiempo. 
+Ventas Año Anterior =  
+CALCULATE( 
+    [Total Ventas], 
+    SAMEPERIODLASTYEAR('Sales'[OrderDate]) 
+) 
+[Total Ventas] 
+ es la expresión a evaluar. 
+SAMEPERIODLASTYEAR('Sales'[OrderDate]) 
+ es el filtro que modifica el contexto, desplazando la fecha un año atrás. 
+Módulo 5: Análisis de Datos Avanzado con DAX 
+5.1. Funciones de Inteligencia de Tiempo (Time Intelligence) 
+Estas funciones simplifican los cálculos basados en el tiempo, como acumulados o comparaciones. 
+Función 
+Descripción 
+Ejemplo 
+TOTALYTD 
+Acumulado del año hasta la fecha. 
+Ventas YTD = TOTALYTD([Total Ventas], 'Sales'[OrderDate]) 
+DATEADD 
+Desplaza un conjunto de fechas un intervalo específico. 
+Ventas Mes Anterior = CALCULATE([Total Ventas], DATEADD('Sales'[OrderDate], -1, MONTH)) 
+Ejercicio Guiado 4: Calcular el Crecimiento de Ventas Mes a Mes 
+Este cálculo requiere la medida de Ventas del Mes Anterior. 
+Crecimiento Mensual % =  
+DIVIDE( 
+    [Total Ventas] - [Ventas Mes Anterior], 
+    [Ventas Mes Anterior] 
+) 
+5.2. Funciones de Iteración ( 
+X 
+ Functions) 
+Las funciones que terminan en  
+X 
+ (ej.  
+SUMX 
+,  
+AVERAGEX 
+) son funciones de iteración. Permiten evaluar una expresión fila por fila dentro de una tabla y luego realizar una agregación. 
+**Ejemplo Práctico 6: Calcular el Costo Total de la Transacción usando **** 
+SUMX 
+** 
+En la tabla  
+Sales 
+, la columna  
+SalesAmount 
+ ya es el resultado final. Si tuviéramos una columna  
+CosteUnitario 
+ en la tabla  
+Products 
+, podríamos calcular el Costo Total de la siguiente manera: 
+Costo Total =  
+SUMX( 
+    Sales, 
+    Sales[Quantity] * RELATED(Products[CosteUnitario]) 
+) 
+SUMX 
+ itera sobre cada fila de la tabla  
+Sales 
+. 
+RELATED 
+ permite acceder a la columna  
+CosteUnitario 
+ de la tabla  
+Products 
+ a través de la relación. 
+5.3. Uso de Variables en DAX ( 
+VAR 
+) 
+El uso de la función  
+VAR 
+ permite almacenar el resultado de una expresión como una variable con nombre. Esto mejora la legibilidad, el rendimiento y facilita la depuración de fórmulas complejas. 
+Ejemplo Práctico 8: Cálculo de Ventas con Descuento Mínimo Usando VAR 
+Supongamos que queremos calcular las ventas solo para aquellas transacciones que tuvieron un descuento inferior al 10%. 
+Ventas Descuento Bajo =  
+VAR MinDiscount = 0.10 
+VAR VentasFiltradas =  
+    CALCULATE( 
+        [Total Ventas], 
+        FILTER( 
+            Sales, 
+            Sales[Discount] < MinDiscount 
+        ) 
+    ) 
+RETURN VentasFiltradas 
+MinDiscount 
+ y  
+VentasFiltradas 
+ son variables que almacenan valores intermedios. 
+RETURN 
+ es obligatorio para devolver el resultado final de la medida. 
+5.4. Manejo de Contexto Avanzado y Ranking 
+La función  
+ALL 
+ se utiliza para ignorar filtros de una columna o tabla. La función  
+RANKX 
+ se utiliza para calcular el ranking de una expresión en una tabla. 
+Ejemplo Práctico 7: Calcular el porcentaje de ventas de un producto sobre el total general 
+Calcule el Total General de Ventas (ignorando cualquier filtro de producto). 
+Calcule el porcentaje. 
+Cuando se coloca esta medida en una tabla con la columna  
+ProductName 
+,  
+[Total Ventas] 
+ se filtra por el producto, mientras que  
+[Total General Ventas] 
+ permanece constante (el total de todas las ventas). 
+Ejemplo Práctico 9: Ranking de Clientes por Ventas 
+Ranking Clientes =  
+RANKX( 
+    ALL(Customers), 
+    [Total Ventas], 
+    , 
+    DESC, 
+    DENSE 
+) 
+ALL(Customers) 
+: Define la tabla sobre la que se calcula el ranking, ignorando cualquier filtro externo aplicado a la tabla  
+Customers 
+. 
+[Total Ventas] 
+: Es la expresión (medida) que se utiliza para ordenar. 
+DESC 
+: Orden descendente (el cliente con más ventas es el número 1). 
+DENSE 
+: Asigna el mismo rango a los valores empatados y el siguiente rango es consecutivo (sin saltos). 
+Módulo 7: Diseño y Creación de Dashboards con KPIs (Nivel Avanzado) 
+7.1. Principios de Diseño de Dashboards Efectivos 
+Un Dashboard (o Panel) en Power BI Service es una colección de visualizaciones (mosaicos) de uno o varios informes, diseñado para proporcionar una vista rápida y consolidada de los KPIs más importantes. 
+Reglas de Oro para el Diseño de Dashboards: 
+Principio 
+Descripción 
+Aplicación en Power BI 
+Regla de los 5 Segundos 
+El usuario debe poder entender el mensaje principal del dashboard en 5 segundos. 
+Priorizar la información clave (KPIs) en la parte superior. 
+Storytelling con Datos 
+El dashboard debe contar una historia lógica, guiando al usuario desde el resumen hasta el detalle. 
+Organizar los visuales en secciones lógicas (ej. Ventas, Inventario, Clientes). 
+Densidad de Información 
+Evitar la sobrecarga. Un dashboard debe ser un resumen; el detalle debe estar en los informes subyacentes. 
+Usar tarjetas y KPIs en el dashboard; gráficos detallados en el informe. 
+Consistencia Visual 
+Mantener una paleta de colores y tipografía uniforme. 
+Usar temas de Power BI para aplicar estilos consistentes. 
+Figura 7.1: Ejemplo de Dashboard de Power BI Service 
+
+ 
+[Image failed to load: Ejemplo de Dashboard de Power BI Service] 
+7.2. Creación de KPIs Avanzados con Lógica Condicional (DAX) 
+Para que un KPI sea verdaderamente útil, debe mostrar el estado de cumplimiento (ej. verde, amarillo, rojo). Esto se logra con medidas DAX que devuelven valores condicionales. 
+Ejemplo Práctico 6: KPI de Margen de Ganancia con Semáforo 
+Asumiremos que ya existe una medida  
+Margen de Ganancia % 
+ (ej.  
+DIVIDE([Total Ganancia], [Total Ventas]) 
+). 
+Objetivo: 
+ Crear una medida que devuelva un icono o texto según el cumplimiento del margen: 
+"Alto" 
+ (Verde): Margen >= 30% 
+"Medio" 
+ (Amarillo): Margen entre 20% y 30% 
+"Bajo" 
+ (Rojo): Margen < 20% 
+Medida DAX para el Indicador: 
+Indicador 
+  
+Margen 
+  
+= 
+  
+VAR 
+  
+Margen 
+  
+= 
+  
+[Margen de Ganancia %] 
+RETURN 
+     
+SWITCH 
+( 
+         
+TRUE 
+(), 
+         
+Margen 
+  
+>= 
+  
+0.30 
+,  
+"Alto (Cumplimiento)" 
+, 
+         
+Margen 
+  
+>= 
+  
+0.20 
+,  
+"Medio (Monitorear)" 
+, 
+         
+"Bajo (Alerta)" 
+    ) 
+Paso a Paso para Visualizar: 
+Cree la medida  
+Indicador Margen 
+. 
+Cree una  
+Tarjeta 
+ y arrastre la medida  
+Indicador Margen 
+ al campo. 
+Formato Condicional: 
+ En el panel de formato de la tarjeta, puede usar el formato condicional para cambiar el color de fondo o de la fuente basándose en el texto ("Alto", "Medio", "Bajo"). 
+7.3. Ejercicios Guiados de Construcción de Dashboard 
+Utilizando los datos de  
+Sales 
+,  
+Customers 
+ y  
+Products 
+, construiremos un Dashboard de  
+Rendimiento Comercial 
+. 
+Ejercicio Guiado 5: Dashboard de Rendimiento Comercial 
+Objetivo: 
+ Crear un informe con 4 visuales clave y un segmentador, listo para ser anclado a un Dashboard. 
+Visuales Requeridos: 
+KPI 1 (Tarjeta): 
+  
+Total Ventas 
+ (Valor). 
+KPI 2 (Tarjeta): 
+  
+Total Transacciones 
+ (Medida  
+COUNTROWS(Sales) 
+). 
+Gráfico de Tendencia (Línea): 
+  
+Total Ventas 
+ por  
+OrderDate 
+ (Mensual). 
+Gráfico de Distribución (Mapa): 
+  
+Total Ventas 
+ por  
+City 
+ (de la tabla Customers). 
+Paso a Paso: 
+Preparación: 
+ Asegúrese de que las medidas  
+Total Ventas 
+ y  
+Total Transacciones 
+ estén creadas. 
+Segmentador: 
+ Agregue un visual de  
+Segmentador de Datos 
+ y arrastre el campo  
+Region 
+ (de la tabla Customers). 
+Construcción: 
+ Cree los 4 visuales en la página del informe, siguiendo los pasos del Módulo 3. 
+Diseño: 
+ Organice los dos KPIs en la parte superior izquierda, el segmentador a la derecha, y los gráficos de tendencia y mapa debajo. 
+Publicación: 
+ Publique el informe en Power BI Service. 
+Creación del Dashboard: 
+ En Power BI Service, cree un nuevo Dashboard y ancle los 4 visuales (los 2 KPIs y los 2 gráficos) desde el informe. 
+Ejercicio Guiado 6: Dashboard de Eficiencia de Inventario 
+Objetivo: 
+ Crear un KPI para medir la eficiencia de inventario, enfocándose en la rotación de productos. 
+Medida DAX Requerida (Simulada): 
+
+Asumiremos que existe una medida  
+Stock Actual 
+ y  
+Costo de Ventas 
+. 
+Rotacion 
+  
+Inventario 
+  
+= 
+  
+DIVIDE 
+( 
+     
+[Costo de Ventas] 
+, 
+     
+[Stock Actual] 
+) 
+Instrucciones: 
+Cree la medida  
+Rotacion Inventario 
+. 
+Cree una medida de objetivo (ej.  
+Objetivo Rotacion = 4 
+ veces al año). 
+Cree un visual  
+KPI 
+ con  
+Rotacion Inventario 
+ como  
+Valor 
+ y  
+Objetivo Rotacion 
+ como  
+Objetivo 
+. 
+Desafío: 
+ Utilice la medida  
+Indicador Margen 
+ del Ejemplo Práctico 6 en una matriz junto con el  
+Rotacion Inventario 
+ para identificar las categorías de productos con  
+Alta Rotación 
+ pero  
+Bajo Margen 
+. 
+Módulo 8: Publicación y Compartición 
+Las funciones que terminan en  
+X 
+ (ej.  
+SUMX 
+,  
+AVERAGEX 
+) son funciones de iteración. Permiten evaluar una expresión fila por fila dentro de una tabla y luego realizar una agregación. 
+**Ejemplo Práctico 6: Calcular el Costo Total de la Transacción usando **** 
+SUMX 
+** 
+En la tabla  
+Sales 
+, la columna  
+SalesAmount 
+ ya es el resultado final. Si tuviéramos una columna  
+CosteUnitario 
+ en la tabla  
+Products 
+, podríamos calcular el Costo Total de la siguiente manera: 
+Costo Total =  
+SUMX( 
+    Sales, 
+    Sales[Quantity] * RELATED(Products[CosteUnitario]) 
+) 
+SUMX 
+ itera sobre cada fila de la tabla  
+Sales 
+. 
+RELATED 
+ permite acceder a la columna  
+CosteUnitario 
+ de la tabla  
+Products 
+ a través de la relación. 
+5.3. Manejo de Contexto Avanzado 
+La función  
+ALL 
+ se utiliza para ignorar filtros de una columna o tabla. 
+Ejemplo Práctico 7: Calcular el porcentaje de ventas de un producto sobre el total general 
+Calcule el Total General de Ventas (ignorando cualquier filtro de producto). 
+Calcule el porcentaje. 
+Cuando se coloca esta medida en una tabla con la columna  
+ProductName 
+,  
+[Total Ventas] 
+ se filtra por el producto, mientras que  
+[Total General Ventas] 
+ permanece constante (el total de todas las ventas). 
+Módulo 7: Diseño y Creación de Dashboards con KPIs (Nivel Avanzado) 
+7.1. Principios de Diseño de Dashboards Efectivos 
+Un Dashboard (o Panel) en Power BI Service es una colección de visualizaciones (mosaicos) de uno o varios informes, diseñado para proporcionar una vista rápida y consolidada de los KPIs más importantes. 
+Reglas de Oro para el Diseño de Dashboards: 
+Principio 
+Descripción 
+Aplicación en Power BI 
+Regla de los 5 Segundos 
+El usuario debe poder entender el mensaje principal del dashboard en 5 segundos. 
+Priorizar la información clave (KPIs) en la parte superior. 
+Storytelling con Datos 
+El dashboard debe contar una historia lógica, guiando al usuario desde el resumen hasta el detalle. 
+Organizar los visuales en secciones lógicas (ej. Ventas, Inventario, Clientes). 
+Densidad de Información 
+Evitar la sobrecarga. Un dashboard debe ser un resumen; el detalle debe estar en los informes subyacentes. 
+Usar tarjetas y KPIs en el dashboard; gráficos detallados en el informe. 
+Consistencia Visual 
+Mantener una paleta de colores y tipografía uniforme. 
+Usar temas de Power BI para aplicar estilos consistentes. 
+Figura 7.1: Ejemplo de Dashboard de Power BI Service 
+
+ 
+[Image failed to load: Ejemplo de Dashboard de Power BI Service] 
+7.2. Creación de KPIs Avanzados con Lógica Condicional (DAX) 
+Para que un KPI sea verdaderamente útil, debe mostrar el estado de cumplimiento (ej. verde, amarillo, rojo). Esto se logra con medidas DAX que devuelven valores condicionales. 
+Ejemplo Práctico 6: KPI de Margen de Ganancia con Semáforo 
+Asumiremos que ya existe una medida  
+Margen de Ganancia % 
+ (ej.  
+DIVIDE([Total Ganancia], [Total Ventas]) 
+). 
+Objetivo: 
+ Crear una medida que devuelva un icono o texto según el cumplimiento del margen: 
+"Alto" 
+ (Verde): Margen >= 30% 
+"Medio" 
+ (Amarillo): Margen entre 20% y 30% 
+"Bajo" 
+ (Rojo): Margen < 20% 
+Medida DAX para el Indicador: 
+Indicador 
+  
+Margen 
+  
+= 
+  
+VAR 
+  
+Margen 
+  
+= 
+  
+[Margen de Ganancia %] 
+RETURN 
+     
+SWITCH 
+( 
+         
+TRUE 
+(), 
+         
+Margen 
+  
+>= 
+  
+0.30 
+,  
+"Alto (Cumplimiento)" 
+, 
+         
+Margen 
+  
+>= 
+  
+0.20 
+,  
+"Medio (Monitorear)" 
+, 
+         
+"Bajo (Alerta)" 
+    ) 
+Paso a Paso para Visualizar: 
+Cree la medida  
+Indicador Margen 
+. 
+Cree una  
+Tarjeta 
+ y arrastre la medida  
+Indicador Margen 
+ al campo. 
+Formato Condicional: 
+ En el panel de formato de la tarjeta, puede usar el formato condicional para cambiar el color de fondo o de la fuente basándose en el texto ("Alto", "Medio", "Bajo"). 
+7.3. Ejercicios Guiados de Construcción de Dashboard 
+Utilizando los datos de  
+Sales 
+,  
+Customers 
+ y  
+Products 
+, construiremos un Dashboard de  
+Rendimiento Comercial 
+. 
+Ejercicio Guiado 5: Dashboard de Rendimiento Comercial 
+Objetivo: 
+ Crear un informe con 4 visuales clave y un segmentador, listo para ser anclado a un Dashboard. 
+Visuales Requeridos: 
+KPI 1 (Tarjeta): 
+  
+Total Ventas 
+ (Valor). 
+KPI 2 (Tarjeta): 
+  
+Total Transacciones 
+ (Medida  
+COUNTROWS(Sales) 
+). 
+Gráfico de Tendencia (Línea): 
+  
+Total Ventas 
+ por  
+OrderDate 
+ (Mensual). 
+Gráfico de Distribución (Mapa): 
+  
+Total Ventas 
+ por  
+City 
+ (de la tabla Customers). 
+Paso a Paso: 
+Preparación: 
+ Asegúrese de que las medidas  
+Total Ventas 
+ y  
+Total Transacciones 
+ estén creadas. 
+Segmentador: 
+ Agregue un visual de  
+Segmentador de Datos 
+ y arrastre el campo  
+Region 
+ (de la tabla Customers). 
+Construcción: 
+ Cree los 4 visuales en la página del informe, siguiendo los pasos del Módulo 3. 
+Diseño: 
+ Organice los dos KPIs en la parte superior izquierda, el segmentador a la derecha, y los gráficos de tendencia y mapa debajo. 
+Publicación: 
+ Publique el informe en Power BI Service. 
+Creación del Dashboard: 
+ En Power BI Service, cree un nuevo Dashboard y ancle los 4 visuales (los 2 KPIs y los 2 gráficos) desde el informe. 
+Ejercicio Guiado 6: Dashboard de Eficiencia de Inventario 
+Objetivo: 
+ Crear un KPI para medir la eficiencia de inventario, enfocándose en la rotación de productos. 
+Medida DAX Requerida (Simulada): 
+
+Asumiremos que existe una medida  
+Stock Actual 
+ y  
+Costo de Ventas 
+. 
+Rotacion 
+  
+Inventario 
+  
+= 
+  
+DIVIDE 
+( 
+     
+[Costo de Ventas] 
+, 
+     
+[Stock Actual] 
+) 
+Instrucciones: 
+Cree la medida  
+Rotacion Inventario 
+. 
+Cree una medida de objetivo (ej.  
+Objetivo Rotacion = 4 
+ veces al año). 
+Cree un visual  
+KPI 
+ con  
+Rotacion Inventario 
+ como  
+Valor 
+ y  
+Objetivo Rotacion 
+ como  
+Objetivo 
+. 
+Desafío: 
+ Utilice la medida  
+Indicador Margen 
+ del Ejemplo Práctico 6 en una matriz junto con el  
+Rotacion Inventario 
+ para identificar las categorías de productos con  
+Alta Rotación 
+ pero  
+Bajo Margen 
+. 
+Módulo 8: Publicación y Compartición 
+6.1. Power BI Service 
+Una vez que el informe está listo en Power BI Desktop, se debe publicar en el  
+Power BI Service 
+ (la nube). 
+Pasos: 
+En Power BI Desktop, haga clic en  
+Publicar 
+ en la pestaña  
+Inicio 
+. 
+Seleccione el  
+Espacio de Trabajo 
+ (Workspace) de destino. 
+6.2. Dashboards y Aplicaciones 
+En el Power BI Service, puede crear  
+Dashboards 
+ (Paneles) que son colecciones de visualizaciones de uno o varios informes. 
+Compartición: 
+Los informes y dashboards se comparten a través de  
+Espacios de Trabajo 
+ o mediante la función  
+Compartir 
+ (requiere licencia Pro o Premium). 
+Anexos y Referencias 
+Glosario de Términos Clave 
+Término 
+Definición 
+DAX 
+Data Analysis Expressions. Lenguaje de fórmulas de Power BI. 
+Medida 
+Cálculo dinámico que se evalúa en el contexto de filtro. 
+Columna Calculada 
+Columna que se evalúa fila por fila (contexto de fila) y se almacena en el modelo. 
+Esquema Estrella 
+Modelo de datos con una tabla de hechos central y tablas de dimensión circundantes. 
+Power Query 
+Herramienta de Power BI para la extracción, transformación y carga (ETL) de datos. 
+Bibliografía (Estilo SENA/APA) 
+Archivos de Datos para Práctica 
+Los siguientes archivos CSV se utilizaron para los ejemplos y ejercicios de esta guía: 
+Sales.csv 
+Customers.csv 
+Products.csv 
+Nota: 
+ Para realizar los ejercicios, cargue estos archivos en Power BI Desktop y siga los pasos de modelado del  
+Módulo 2 
+.

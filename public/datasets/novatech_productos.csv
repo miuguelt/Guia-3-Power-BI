@@ -1,0 +1,16 @@
+ID_Producto,Nombre_Producto,Categoria,Subcategoria,Costo_Produccion,Margen_Objetivo
+P001,Computador Portatil Pro,Computadores,Portatiles,1800000,30
+P002,Mouse Inalambrico,Accesorios,Perifericos,28000,50
+P003,Monitor 27 4K,Monitores,Profesional,120000,35
+P004,Disco SSD 1TB,Almacenamiento,SSD,850000,35
+P005,Workstation X1,Computadores,Escritorio,1200000,40
+P006,Teclado Mecanico,Accesorios,Perifericos,55000,60
+P007,Webcam 4K,Accesorios,Video,150000,55
+P008,Hub USB-C,Accesorios,Conectividad,65000,70
+P009,Monitor Curvo 34,Monitores,Gaming,2200000,35
+P010,Laptop Gaming RTX,Computadores,Gaming,1200000,35
+P011,Memoria RAM 32GB,Componentes,RAM,320000,40
+P012,Tarjeta Grafica RTX4070,Componentes,GPU,2800000,25
+P013,Disco HDD 4TB,Almacenamiento,HDD,380000,30
+P014,Fuente Poder 750W,Componentes,PSU,280000,45
+P015,Case Gamer RGB,Accesorios,Chasis,180000,50

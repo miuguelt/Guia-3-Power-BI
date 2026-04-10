@@ -1,0 +1,590 @@
+﻿Guía Paso a Paso: Módulo 4 - Funciones DAX para Principiantes 
+Autor: 
+ Manus AI  
+Fecha: 
+ 17 de Noviembre de 2025 
+Esta guía detallada está diseñada para introducir al aprendiz en el mundo de las funciones DAX (Data Analysis Expressions), el lenguaje de fórmulas utilizado en herramientas de Business Intelligence como Power BI, Excel Power Pivot y SQL Server Analysis Services. Cubriremos los conceptos fundamentales y las funciones esenciales para comenzar a transformar y analizar datos. 
+1. Configuración Inicial (Preparación de Datos) 
+Para seguir los ejemplos de esta guía, utilizaremos una estructura de datos simplificada basada en los archivos proporcionados. Asumiremos que los datos han sido cargados en un modelo de datos (por ejemplo, en Power BI o Power Pivot). 
+Tabla de Ventas (Basada en  
+Ventas_modulo_4_tio_tech.xlsx 
+): 
+Columna 
+Descripción 
+Tipo de Dato 
+Ventas 
+Monto total de la venta. 
+Numérico (Moneda) 
+Cantidad 
+Número de unidades vendidas. 
+Numérico (Entero) 
+Producto 
+Categoría del producto. 
+Texto 
+Lugar 
+Ciudad y país de la venta. 
+Texto 
+Fecha 
+Fecha de la transacción. 
+Fecha/Hora 
+Tabla de Productos (Basada en  
+PB_Módulo_4_Tio_Tech.xlsx 
+): 
+Columna 
+Descripción 
+Tipo de Dato 
+Producto 
+Nombre del producto. 
+Texto 
+Precio Unitario 
+Precio por unidad del producto. 
+Numérico (Moneda) 
+Cantidad 
+Cantidad en inventario. 
+Numérico (Entero) 
+2. Temas Clave de DAX 
+2.1. Diferencia entre una Medida Explícita y una Medida Implícita 
+La base de DAX es la creación de  
+medidas 
+, que son cálculos dinámicos que responden al contexto de un informe. 
+Tipo de Medida 
+Descripción 
+Ejemplo de Creación 
+Imagen Conceptual 
+Implícita 
+Creada automáticamente por la herramienta (ej. Power BI) al arrastrar un campo numérico a un visual. El cálculo es simple (Suma, Cuenta, Promedio) y no se puede reutilizar en otras fórmulas DAX. 
+Arrastrar la columna  
+Ventas 
+ a una tarjeta y seleccionar "Suma". 
+![/home/ubuntu/dax_guide/img/medidas_explicitas_implicitas.png] 
+Explícita 
+Creada por el usuario con una fórmula DAX. Es el estándar de la industria. Permite cálculos complejos, es reutilizable y tiene un nombre claro. 
+Total Ventas = SUM('Ventas'[Ventas]) 
+Tip para la IA: 
+ Si tienes dudas sobre qué tipo de medida usar, pregunta a tu IA: "Explícame con una analogía la diferencia entre una medida DAX explícita e implícita." La IA te ayudará a conceptualizarlo (ej. Implícita es como un atajo, Explícita es como una receta detallada). 
+2.2. Las Funciones SUM y SUMX 
+Ambas funciones suman valores, pero operan de manera fundamentalmente diferente. 
+A. Función SUM 
+Suma todos los números en una  
+columna 
+ específica. Es una función de agregación simple. 
+Sintaxis: 
+  
+SUM(<columna>) 
+Ejemplo Práctico: 
+ Calcular el total de ventas. 
+Total 
+  
+Ventas 
+  
+= 
+  
+SUM 
+( 
+'Ventas'[Ventas] 
+) 
+B. Función SUMX 
+Es una función de iteración ( 
+X 
+ de e 
+X 
+presión). Recorre  
+fila por fila 
+ de una tabla, evalúa una expresión en cada fila y luego suma los resultados de esas expresiones. Es crucial para cálculos que involucran multiplicación o lógica a nivel de fila. 
+Sintaxis: 
+  
+SUMX(<table>, <expresión>) 
+Ejemplo Práctico: 
+ Calcular el costo total de los productos en inventario (Cantidad * Precio Unitario). 
+Costo 
+  
+Total 
+  
+Inventario 
+  
+= 
+  
+SUMX 
+( 
+     
+'Productos' 
+, 
+     
+'Productos'[Cantidad] 
+  
+* 
+  
+'Productos'[Precio Unitario] 
+) 
+Función 
+Agregación 
+Contexto de Fila 
+Imagen Conceptual 
+SUM 
+Sí 
+No (solo suma la columna) 
+![/home/ubuntu/dax_guide/img/sum_sumx.png] 
+SUMX 
+Sí 
+Sí (evalúa una expresión por cada fila) 
+Tip para la IA: 
+ Si necesitas saber si usar  
+SUM 
+ o  
+SUMX 
+, describe tu cálculo a la IA: "Quiero calcular el margen de ganancia (Ventas - Costo) para cada transacción y luego sumarlos. ¿Qué función DAX debo usar y por qué?". La IA te guiará a  
+SUMX 
+ porque requiere una operación a nivel de fila. 
+2.3. La Función CALCULATE 
+CALCULATE 
+ es la función más poderosa y fundamental en DAX. Evalúa una  
+expresión 
+ en un contexto de filtro modificado. Permite anular o añadir filtros al contexto actual de la visualización. 
+Sintaxis: 
+  
+CALCULATE(<expresión>, <filtro1>, [filtro2], ...) 
+Ejemplo Práctico: 
+ Calcular las ventas totales, pero solo para la categoría "Accesorios". 
+Ventas 
+  
+Accesorios 
+  
+= 
+  
+CALCULATE 
+( 
+     
+[Total Ventas] 
+,  
+-- La expresión a evaluar (la medida SUM que creamos antes) 
+     
+'Ventas'[Producto] 
+  
+= 
+  
+"Accesorios" 
+  
+-- El nuevo filtro 
+) 
+Componente 
+Descripción 
+Imagen Conceptual 
+Expresión 
+La medida o cálculo que se desea realizar. 
+![/home/ubuntu/dax_guide/img/calculate_function.png] 
+Filtros 
+Uno o más argumentos que modifican el contexto de filtro. 
+Tip para la IA: 
+ Para entender cómo  
+CALCULATE 
+ interactúa con los filtros, pide a la IA que te explique el concepto de  
+"Contexto de Filtro" 
+ y  
+"Contexto de Fila" 
+ en DAX. Esto es clave para dominar  
+CALCULATE 
+. 
+2.4. La Función IF 
+La función  
+IF 
+ devuelve un valor si una condición es verdadera y otro valor si es falsa. Es idéntica a la función  
+SI 
+ de Excel. 
+Sintaxis: 
+  
+IF(<expresión_lógica>, <valor_si_verdadero>, <valor_si_falso>) 
+Ejemplo Práctico: 
+ Clasificar las ventas como "Alta" o "Baja" en una  
+columna calculada 
+ (no una medida). 
+Clasificación 
+  
+Venta 
+  
+= 
+  
+IF 
+( 
+     
+'Ventas'[Ventas] 
+  
+> 
+  
+150000 
+,  
+-- Expresión lógica 
+     
+"Venta Alta" 
+,  
+-- Valor si es verdadero 
+     
+"Venta Baja" 
+  
+-- Valor si es falso 
+) 
+Componente 
+Descripción 
+Imagen Conceptual 
+Expresión Lógica 
+Una prueba que resulta en TRUE o FALSE. 
+![/home/ubuntu/dax_guide/img/if_function.png] 
+Valores 
+Los resultados a devolver. 
+Tip para la IA: 
+ Si necesitas anidar múltiples condiciones  
+IF 
+ (IF anidado), pídele a la IA que te muestre cómo se vería la misma lógica usando la función  
+SWITCH(TRUE(), ...) 
+ en DAX, que a menudo es más limpia y fácil de leer. 
+2.5. Contar con COUNTROWS 
+La función  
+COUNTROWS 
+ cuenta el número de filas en una  
+tabla 
+ o en una tabla definida por una expresión. Es la forma más común de contar elementos en DAX. 
+Sintaxis: 
+  
+COUNTROWS(<table>) 
+Ejemplo Práctico: 
+ Contar el número total de transacciones en la tabla  
+Ventas 
+. 
+Número 
+  
+de 
+  
+Transacciones 
+  
+= 
+  
+COUNTROWS 
+( 
+'Ventas' 
+) 
+Ejemplo con Filtro (usando CALCULATE): 
+ Contar el número de transacciones de "Juguetes". 
+Transacciones 
+  
+Juguetes 
+  
+= 
+  
+CALCULATE 
+( 
+     
+COUNTROWS 
+( 
+'Ventas' 
+), 
+     
+'Ventas'[Producto] 
+  
+= 
+  
+"Juguetes" 
+) 
+Función 
+Uso Principal 
+Imagen Conceptual 
+COUNTROWS 
+Contar filas de una tabla. 
+![/home/ubuntu/dax_guide/img/countrows_function.png] 
+Tip para la IA: 
+ Pregunta a la IA: "¿Cuál es la diferencia entre  
+COUNTROWS(Tabla) 
+ y  
+COUNT(Tabla[Columna]) 
+ en DAX?". La IA te explicará que  
+COUNT 
+ cuenta valores no vacíos en una columna, mientras que  
+COUNTROWS 
+ cuenta todas las filas de la tabla, independientemente de los valores. 
+2.6. Calcular el Promedio con AVERAGEX 
+Al igual que  
+SUMX 
+,  
+AVERAGEX 
+ es una función de iteración. Calcula el promedio de una  
+expresión 
+ evaluada para cada fila de una  
+tabla 
+. Es la función preferida para promedios complejos. 
+Sintaxis: 
+  
+AVERAGEX(<table>, <expresión>) 
+Ejemplo Práctico: 
+ Calcular el promedio de la venta por transacción. 
+Promedio 
+  
+Venta 
+  
+por 
+  
+Transacción 
+  
+= 
+  
+AVERAGEX 
+( 
+     
+'Ventas' 
+, 
+     
+'Ventas'[Ventas] 
+  
+-- La expresión es simplemente el valor de la columna Ventas 
+) 
+Ejemplo más complejo: 
+ Calcular el promedio de la ganancia (Ventas - Costo) por transacción (asumiendo que tenemos una columna  
+Costo 
+). 
+Promedio 
+  
+Ganancia 
+  
+= 
+  
+AVERAGEX 
+( 
+     
+'Ventas' 
+, 
+     
+'Ventas'[Ventas] 
+  
+- 
+  
+'Ventas'[Costo] 
+  
+-- Expresión a nivel de fila 
+) 
+Función 
+Agregación 
+Contexto de Fila 
+Imagen Conceptual 
+AVERAGEX 
+Sí 
+Sí (evalúa una expresión por cada fila antes de promediar) 
+![/home/ubuntu/dax_guide/img/averagex_function.png] 
+Tip para la IA: 
+ Si necesitas calcular un promedio simple de una columna, puedes usar  
+AVERAGE('Tabla'[Columna]) 
+. Pregunta a la IA cuándo es  
+obligatorio 
+ usar  
+AVERAGEX 
+ en lugar de  
+AVERAGE 
+. La respuesta clave es cuando la expresión a promediar no existe como una columna física. 
+2.7. Obtener el Máximo y Mínimo con Max, MaxX, Min, MinX 
+Estas funciones se utilizan para encontrar los valores extremos en los datos. 
+Función 
+Tipo 
+Sintaxis 
+Descripción 
+Imagen Conceptual 
+MAX 
+Agregación 
+MAX(<columna>) 
+Devuelve el valor máximo de una columna. 
+![/home/ubuntu/dax_guide/img/max_min_functions.png] 
+MIN 
+Agregación 
+MIN(<columna>) 
+Devuelve el valor mínimo de una columna. 
+MAXX 
+Iteración 
+MAXX(<table>, <expresión>) 
+Evalúa una expresión para cada fila de una tabla y devuelve el valor máximo resultante. 
+MINX 
+Iteración 
+MINX(<table>, <expresión>) 
+Evalúa una expresión para cada fila de una tabla y devuelve el valor mínimo resultante. 
+Ejemplo Práctico (MAX): 
+ Encontrar la venta más grande registrada. 
+Venta 
+  
+Máxima 
+  
+= 
+  
+MAX 
+( 
+'Ventas'[Ventas] 
+) 
+Ejemplo Práctico (MAXX): 
+ Encontrar el valor máximo del inventario (Cantidad * Precio Unitario) entre todos los productos. 
+Valor 
+  
+Máximo 
+  
+Inventario 
+  
+= 
+  
+MAXX 
+( 
+     
+'Productos' 
+, 
+     
+'Productos'[Cantidad] 
+  
+* 
+  
+'Productos'[Precio Unitario] 
+) 
+Tip para la IA: 
+ Pregunta a la IA sobre un caso de uso donde  
+MAX 
+ y  
+MAXX 
+ darían resultados diferentes. Esto te ayudará a entender el contexto de fila vs. el contexto de filtro. 
+2.8. Concatenar Valores con CONCATENATE 
+La función  
+CONCATENATE 
+ une dos cadenas de texto en una sola. Aunque solo acepta dos argumentos, se puede anidar para unir más de dos. 
+Sintaxis: 
+  
+CONCATENATE(<texto1>, <texto2>) 
+Alternativa (Recomendada): 
+ El operador de concatenación  
+& 
+ es más flexible y permite unir múltiples cadenas de texto y columnas en una sola expresión. 
+Ejemplo Práctico (Columna Calculada): 
+ Crear una descripción de producto uniendo el nombre del producto y el proveedor. 
+Descripción 
+  
+Completa 
+  
+= 
+  
+CONCATENATE 
+( 
+     
+'Productos'[Producto] 
+, 
+     
+CONCATENATE 
+( 
+" - Proveedor: " 
+,  
+'Productos'[Proveedor] 
+) 
+) 
+Ejemplo con el operador  
+& 
+ (Mejor Práctica): 
+Descripción 
+  
+Completa 
+ ( 
+Mejor 
+)  
+= 
+  
+     
+'Productos'[Producto] 
+ &  
+" - Proveedor: " 
+ &  
+'Productos'[Proveedor] 
+Método 
+Argumentos 
+Flexibilidad 
+Imagen Conceptual 
+CONCATENATE 
+Solo dos 
+Baja (requiere anidación) 
+![/home/ubuntu/dax_guide/img/concatenate_function.png] 
+Operador  
+& 
+Ilimitados 
+Alta (más legible) 
+Tip para la IA: 
+ Pide a la IA que te muestre cómo usar la función  
+FORMAT 
+ junto con la concatenación para asegurar que los números y las fechas se muestren con un formato específico (ej. formato de moneda o fecha corta) al unirlos con texto. 
+3. Ejercicio Final Integrador 
+Utilizando la  
+Tabla de Ventas 
+ (del archivo  
+Ventas_modulo_4_tio_tech.xlsx 
+), desarrolla las siguientes medidas DAX. 
+Objetivo: Analizar la eficiencia de las ventas en el Territorio Norte. 
+Paso 
+Tarea 
+Función DAX a Usar 
+Fórmula DAX 
+1. Total Ventas 
+Calcular el total de ventas en toda la tabla. 
+SUM 
+[Total Ventas] = SUM('Ventas'[Ventas]) 
+2. Ventas Norte 
+Calcular el total de ventas  
+solo 
+ para el territorio "Norte". 
+CALCULATE 
+[Ventas Territorio Norte] = CALCULATE([Total Ventas], 'Ventas'[Territorio] = "Norte") 
+3. Promedio Venta 
+Calcular el promedio de la venta por transacción en el territorio "Norte". 
+AVERAGEX 
+ y  
+FILTER 
+ (implícito en  
+CALCULATE 
+ o explícito en  
+AVERAGEX 
+) 
+[Promedio Venta Norte] = AVERAGEX(FILTER('Ventas', 'Ventas'[Territorio] = "Norte"), 'Ventas'[Ventas]) 
+4. Conteo de Transacciones 
+Contar cuántas transacciones se realizaron en el territorio "Norte". 
+COUNTROWS 
+ y  
+CALCULATE 
+[Transacciones Norte] = CALCULATE(COUNTROWS('Ventas'), 'Ventas'[Territorio] = "Norte") 
+5. Clasificación de Venta 
+Crear una  
+columna calculada 
+ que clasifique cada venta como "Gran Venta" si el monto es mayor a $200,000, y "Venta Regular" en caso contrario. 
+IF 
+Clasificación Venta = IF('Ventas'[Ventas] > 200000, "Gran Venta", "Venta Regular") 
+6. Venta Máxima 
+Encontrar el monto de la venta más alta en el territorio "Norte". 
+MAXX 
+ y  
+FILTER 
+[Venta Máxima Norte] = MAXX(FILTER('Ventas', 'Ventas'[Territorio] = "Norte"), 'Ventas'[Ventas]) 
+Solución del Ejercicio (Valores Esperados) 
+Para verificar tus resultados, aquí están los valores que deberías obtener al aplicar estas medidas al conjunto de datos: 
+Medida 
+Valor Esperado 
+Total Ventas 
+162,757,000 
+Ventas Territorio Norte 
+100,089,000 
+Promedio Venta Norte 
+166,815.00 
+Transacciones Norte 
+600 
+Venta Máxima Norte 
+249,997 
+Gran Venta 
+ (Conteo de filas) 
+280 (Filas con "Gran Venta") 
+Nota: 
+ Los valores pueden variar ligeramente dependiendo de la herramienta y la configuración de importación, pero el orden de magnitud es correcto. 
+4. Referencias y Recursos Adicionales 
+Para profundizar en tu aprendizaje de DAX, considera los siguientes recursos: 
+Documentación Oficial de Microsoft DAX: 
+ La referencia más completa para la sintaxis y el comportamiento de cada función. 
+Comunidades de Power BI y DAX: 
+ Foros como  
+DAX Guide 
+ o  
+SQLBI 
+ ofrecen ejemplos avanzados y mejores prácticas. 
+¡Felicidades! 
+ Has completado el Módulo 4 y tienes una base sólida en las funciones DAX esenciales. Continúa practicando y explorando el poder de  
+CALCULATE 
+ para dominar el análisis de datos.

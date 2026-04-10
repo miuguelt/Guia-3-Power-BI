@@ -1,0 +1,21 @@
+CustomerID,CustomerName,City,Region
+1,Cliente 1,Cartagena,Pacífica
+2,Cliente 2,Bogotá,Andina
+3,Cliente 3,Barranquilla,Andina
+4,Cliente 4,Medellín,Pacífica
+5,Cliente 5,Cartagena,Caribe
+6,Cliente 6,Barranquilla,Andina
+7,Cliente 7,Bogotá,Caribe
+8,Cliente 8,Bogotá,Caribe
+9,Cliente 9,Cali,Caribe
+10,Cliente 10,Cali,Andina
+11,Cliente 11,Medellín,Caribe
+12,Cliente 12,Barranquilla,Andina
+13,Cliente 13,Barranquilla,Caribe
+14,Cliente 14,Cali,Pacífica
+15,Cliente 15,Barranquilla,Pacífica
+16,Cliente 16,Barranquilla,Andina
+17,Cliente 17,Bogotá,Pacífica
+18,Cliente 18,Cali,Pacífica
+19,Cliente 19,Cartagena,Caribe
+20,Cliente 20,Cali,Andina

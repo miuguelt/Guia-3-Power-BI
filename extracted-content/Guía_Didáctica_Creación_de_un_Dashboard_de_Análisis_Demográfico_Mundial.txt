@@ -1,0 +1,450 @@
+﻿Guía Didáctica: Creación de un  
+Dashboard 
+ de Análisis Demográfico Mundial 
+Introducción 
+Esta guía didáctica, elaborada bajo el enfoque de formación profesional integral del SENA, tiene como objetivo principal que el aprendiz adquiera las competencias necesarias para el diseño y la construcción de un  
+Dashboard 
+ Interactivo de Análisis Demográfico Mundial 
+ utilizando una herramienta de  
+Business  
+Intelligence 
+ (BI) como Power BI. 
+El  
+dashboard 
+ a construir se basará en el siguiente modelo de referencia: 
+<center> 
+   
+  ! 
+[ 
+Dashboard 
+ de Referencia](/home/ 
+ubuntu 
+/ 
+upload 
+/pasted_file_S8wO3m_image.png) 
+</center> 
+Competencia a Desarrollar 
+Diseñar y construir soluciones de visualización de datos 
+ que permitan la toma de decisiones informadas, aplicando técnicas de modelado, transformación y presentación de información. 
+Materiales Requeridos 
+Software de  
+Business  
+Intelligence 
+ (Se recomienda  
+Power BI Desktop 
+). 
+Archivos de datos: 
+Población.xlsx 
+Países.xlsx 
+EsperanzadeVida.xlsx 
+MortalidadInfantil.xlsx 
+Archivo de datos consolidado:  
+Datos_Dashboard_Mundial.csv 
+ (Generado en la fase de preparación). 
+Fase 1: Preparación y Modelado de Datos 
+Antes de empezar a visualizar, es crucial tener los datos limpios y conectados. 
+Paso 1.1: Consolidación de Datos ( 
+Pre-procesamiento 
+) 
+Para simplificar el proceso en la herramienta de BI, hemos consolidado los cuatro archivos Excel en un único archivo CSV. 
+Archivo Original 
+Contenido 
+Columna Clave 
+Población.xlsx 
+País y cantidad de población. 
+País 
+Países.xlsx 
+País, código y continente. 
+País 
+EsperanzadeVida.xlsx 
+País y esperanza de vida. 
+País 
+MortalidadInfantil.xlsx 
+País y tasa de mortalidad infantil. 
+País 
+Resultado de la Consolidación: 
+ Archivo  
+Datos_Dashboard_Mundial.csv 
+ con las siguientes columnas: 
+Columna 
+Tipo de Dato 
+Descripción 
+País 
+Texto 
+Nombre del país. 
+Población 
+Número Entero 
+Cantidad de habitantes. 
+Continentes 
+Texto 
+Continente al que pertenece el país. 
+Esperanza_Vida 
+Número Decimal 
+Esperanza de vida al nacer (años). 
+Tasa_Mortalidad_Infantil 
+Número Decimal 
+Tasa de mortalidad infantil (por cada 1000 nacidos vivos). 
+Paso 1.2: Carga de Datos en Power BI 
+Abra  
+Power BI Desktop 
+. 
+En la pestaña  
+Inicio 
+, haga clic en  
+Obtener datos 
+ y seleccione  
+Texto/CSV 
+. 
+Navegue y seleccione el archivo  
+Datos_Dashboard_Mundial.csv 
+. 
+En la ventana de vista previa, verifique que la detección de tipos de datos sea correcta. 
+Haga clic en  
+Cargar 
+. 
+Paso 1.3: Creación de la Columna de Agrupación de Población 
+El  
+dashboard 
+ de referencia utiliza un filtro de rangos de población. Para replicar esto, crearemos una  
+Columna Calculada 
+ usando el lenguaje  
+DAX 
+ (Data  
+Analysis 
+  
+Expressions 
+). 
+Fórmula DAX: 
+Rango 
+  
+Población 
+  
+= 
+  
+SWITCH 
+( 
+     
+TRUE 
+( 
+), 
+     
+' 
+Datos_Dashboard_Mundial 
+'[Población] 
+  
+<= 
+  
+25000000 
+,  
+"0-25 M" 
+, 
+     
+' 
+Datos_Dashboard_Mundial 
+'[Población] 
+  
+<= 
+  
+50000000 
+,  
+"25-50 M" 
+, 
+     
+' 
+Datos_Dashboard_Mundial 
+'[Población] 
+  
+<= 
+  
+75000000 
+,  
+"50-75 M" 
+, 
+     
+' 
+Datos_Dashboard_Mundial 
+'[Población] 
+  
+<= 
+  
+100000000 
+,  
+"75-100 M" 
+, 
+     
+' 
+Datos_Dashboard_Mundial 
+'[Población] 
+  
+> 
+  
+100000000 
+,  
+"100M +" 
+, 
+     
+"Sin Datos" 
+) 
+Vaya a la  
+Vista de Datos 
+ (icono de tabla). 
+En la pestaña  
+Herramientas de tabla 
+, haga clic en  
+Nueva columna 
+. 
+Copie y pegue la fórmula DAX anterior. 
+Asegúrese de que el orden de las categorías sea lógico para el filtro (ej. 0-25 M, 25-50 M, etc.). 
+Fase 2: Construcción de los Elementos Visuales 
+Paso 2.1: Diseño del Título Principal y Fondo 
+Fondo: 
+ Establezca un color de fondo oscuro (ej. púrpura oscuro) para el lienzo del informe. 
+Título: 
+ Inserte un cuadro de texto en la parte superior izquierda con el texto  
+"TÍTULO PRINCIPAL" 
+. 
+Formato: 
+ Fuente grande, negrita, color blanco, centrado. 
+Paso 2.2: Creación del Filtro de Continentes (Segmentación de Datos) 
+Este filtro permitirá segmentar todos los visuales por continente. 
+Seleccione el visual  
+Segmentación de datos 
+ (Slicer). 
+Arrastre el campo  
+Continentes 
+ al campo  
+Campo 
+ de la segmentación. 
+Formato: 
+Cambie la orientación a  
+Horizontal 
+ (para que se vea como botones). 
+Ajuste el tamaño y la posición en la parte superior derecha. 
+Paso 2.3: Creación del Filtro de Rango de Población (Segmentación de Datos) 
+Este filtro utiliza la columna calculada que creamos. 
+Seleccione el visual  
+Segmentación de datos 
+ (Slicer). 
+Arrastre el campo  
+Rango Población 
+ al campo  
+Campo 
+ de la segmentación. 
+Formato: 
+Cambie la orientación a  
+Horizontal 
+ (para que se vea como botones). 
+Ajuste el tamaño y la posición en la parte superior central. 
+Paso 2.4: Creación de la Tabla Jerárquica de Población 
+Esta tabla muestra la población total por continente y el detalle por país. 
+Seleccione el visual  
+Matriz 
+ (Matrix). 
+Arrastre el campo  
+Continentes 
+ a la sección  
+Filas 
+. 
+Arrastre el campo  
+País 
+ a la sección  
+Filas 
+ (debajo de Continentes). 
+Arrastre el campo  
+Población 
+ a la sección  
+Valores 
+. 
+Formato: 
+Asegúrese de que la agregación de  
+Población 
+ sea  
+Suma 
+. 
+Ajuste el formato de número para que se muestre con separadores de miles y decimales (ej. 9,046,211.33). 
+Ajuste el tamaño y la posición en la parte izquierda del  
+dashboard 
+. 
+Paso 2.5: Creación del Mapa de Burbujas (Visual de Mapa) 
+Este es el visual principal que muestra la distribución geográfica de la población.  
+El tamaño de cada burbuja (bolita) es directamente proporcional a la cantidad de población del país 
+, permitiendo una comparación visual inmediata. 
+Seleccione el visual  
+Mapa de Burbujas 
+ ( 
+Map 
+/Filled  
+Map 
+, dependiendo de la herramienta). En Power BI, use el visual  
+Mapa 
+. 
+Arrastre el campo  
+País 
+ a la sección  
+Ubicación 
+. 
+Arrastre el campo  
+Población 
+ a la sección  
+Tamaño de la burbuja 
+. 
+Formato: 
+Asegúrese de que el tipo de mapa sea el que permite burbujas ( 
+Map 
+). 
+Ajuste los colores de las burbujas (ej. turquesa). 
+Ajuste el tamaño y la posición para que ocupe la mayor parte del centro y la derecha del  
+dashboard 
+. 
+Paso 2.6: Creación del Mapa de Árbol ( 
+Treemap 
+) 
+Este visual muestra la población de cada país de forma proporcional a su área. 
+Seleccione el visual  
+Mapa de Árbol 
+ ( 
+Treemap 
+). 
+Arrastre el campo  
+País 
+ a la sección  
+Grupo 
+. 
+Arrastre el campo  
+Población 
+ a la sección  
+Valores 
+. 
+Formato: 
+Asegúrese de que la agregación de  
+Población 
+ sea  
+Suma 
+. 
+Ajuste el tamaño y la posición en la parte inferior izquierda. 
+Fase 3: Ejercicios Prácticos (Material de Apoyo) 
+Para afianzar los conocimientos, realice los siguientes ejercicios utilizando el  
+dashboard 
+ que acaba de construir. 
+Ejercicio 1: Análisis de Población por Continente 
+Objetivo: 
+ Determinar la población total y el país más poblado de un continente específico. 
+Utilice el filtro de  
+Continentes 
+ para seleccionar  
+Asia 
+. 
+Pregunta 1.1: 
+ ¿Cuál es la población total de Asia según la tabla jerárquica? 
+Pregunta 1.2: 
+ ¿Cuál es el país con la mayor población en Asia (observe el  
+Treemap 
+ o la tabla)? 
+Pregunta 1.3: 
+ Si filtra por el rango de población  
+"100M +" 
+, ¿cuántos países de Asia permanecen visibles en el mapa? 
+Ejercicio 2: Relación entre Población y Esperanza de Vida 
+Objetivo: 
+ Analizar la distribución de la esperanza de vida en países con baja población. 
+Utilice el filtro de  
+Rango Población 
+ para seleccionar  
+"0-25 M" 
+. 
+Pregunta 2.1: 
+ ¿Cuál es el país con la menor esperanza de vida en el continente  
+África 
+ dentro de este rango de población? (Para responder, deberá crear un  
+nuevo visual 
+: una tabla o una tarjeta que muestre la  
+Esperanza_Vida 
+ y filtrarla). 
+Pregunta 2.2: 
+ ¿Cuál es el valor promedio de la  
+Esperanza_Vida 
+ para todos los países en el rango  
+"0-25 M" 
+? (Para responder, deberá crear un visual de tarjeta con la medida  
+Promedio de  
+Esperanza_Vida 
+). 
+Ejercicio 3: Impacto de la Mortalidad Infantil 
+Objetivo: 
+ Identificar países con alta tasa de mortalidad infantil. 
+Cree un  
+nuevo visual 
+ de  
+Gráfico de Barras 
+ que muestre los 10 países con la mayor  
+Tasa_Mortalidad_Infantil 
+. 
+Eje Y: 
+  
+País 
+Eje X: 
+  
+Tasa_Mortalidad_Infantil 
+Filtro de Nivel Visual: 
+ Filtro superior N (Top N) por  
+Tasa_Mortalidad_Infantil 
+. 
+Pregunta 3.1: 
+ ¿Cuál es el país con la tasa de mortalidad infantil más alta? 
+Pregunta 3.2: 
+ Utilice el filtro de  
+Continentes 
+ para seleccionar  
+América 
+. ¿Cuál es el país de América con la mayor tasa de mortalidad infantil? 
+Solucionario de Ejercicios 
+Solucionario 
+A continuación, se presentan las respuestas a los ejercicios prácticos, basadas en el archivo de datos consolidado: 
+Ejercicio 1: Análisis de Población por Continente (Filtro: Asia) 
+Pregunta 1.1: 
+ La población total de Asia es de  
+4,462,130,175 
+ habitantes. 
+Pregunta 1.2: 
+ El país con la mayor población en Asia es  
+China 
+. 
+Pregunta 1.3: 
+ Los países de Asia con población superior a 100 millones son  
+7 
+ (China, India, Indonesia, Pakistán, Bangladesh, Japón, Filipinas). 
+Ejercicio 2: Relación entre Población y Esperanza de Vida (Filtro: 0-25 M) 
+Pregunta 2.1: 
+ El país con la menor esperanza de vida en el continente África dentro de este rango de población es  
+Chad 
+ con  
+50.2 
+ años. 
+Pregunta 2.2: 
+ El valor promedio de la Esperanza de Vida para todos los países en el rango "0-25 M" es de  
+71.86 
+ años. 
+Ejercicio 3: Impacto de la Mortalidad Infantil 
+Pregunta 3.1: 
+ El país con la tasa de mortalidad infantil más alta es  
+Afghanistan 
+ con  
+163.07 
+ por cada 1000 nacidos vivos. 
+Pregunta 3.2: 
+ El país de América con la mayor tasa de mortalidad infantil es  
+Haiti 
+ con  
+102.77 
+ por cada 1000 nacidos vivos. 
+Ayuda Visual para Ejercicio 3 
+El siguiente gráfico de barras muestra los 10 países con la tasa de mortalidad infantil más alta, lo que facilita la identificación del país con la tasa más alta (Pregunta 3.1). 
+Bibliografía 
+Microsoft. (2024).  
+Documentación de Power BI 
+. Recuperado de  
+https://docs.microsoft.com/es-es/power-bi/ 
+SENA. (2023).  
+Guía de Buenas Prácticas en Visualización de Datos 
+. [Referencia interna del SENA] 
+[Fuente de datos: Datos demográficos mundiales (Simulación para fines didácticos)]

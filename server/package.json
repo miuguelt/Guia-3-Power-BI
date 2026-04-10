@@ -1,0 +1,19 @@
+{
+  "name": "novatech-powerbi-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Backend for NovaTech Power BI Educational Platform",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "keywords": ["express", "sqlite", "api"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "uuid": "^9.0.1"
+  }
+}

@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-novatech-primary: #2E86AB;
+  --color-novatech-secondary: #A23B72;
+  --color-novatech-accent: #F18F01;
+  --color-novatech-alert: #C73E1D;
+  --color-novatech-success: #44BBA4;
+  --color-novatech-text: #2D3436;
+  --color-novatech-light: #FAFAFA;
+  --color-novatech-border: #E0E0E0;
+  
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-novatech-text font-sans;
+  }
+
+  h1 {
+    @apply text-3xl font-bold text-novatech-primary mb-4;
+  }
+
+  h2 {
+    @apply text-2xl font-bold text-novatech-primary mb-3;
+  }
+
+  h3 {
+    @apply text-xl font-semibold text-novatech-primary mb-2;
+  }
+
+  h4 {
+    @apply text-lg font-semibold text-novatech-text mb-2;
+  }
+
+  code {
+    @apply bg-gray-100 px-2 py-1 rounded text-sm font-mono;
+  }
+
+  pre {
+    @apply bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto font-mono text-sm;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 rounded-lg bg-novatech-primary text-white hover:opacity-90 transition font-medium;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 rounded-lg bg-gray-200 text-novatech-text hover:bg-gray-300 transition font-medium;
+  }
+
+  .btn-accent {
+    @apply px-4 py-2 rounded-lg bg-novatech-accent text-white hover:opacity-90 transition font-medium;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1 text-sm rounded-lg;
+  }
+
+  .card {
+    @apply bg-white border border-novatech-border rounded-lg p-5 shadow-sm hover:shadow-md transition;
+  }
+
+  .card-header {
+    @apply flex items-center justify-between mb-4 pb-4 border-b border-novatech-border;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 border border-novatech-border rounded-lg focus:outline-none focus:ring-2 focus:ring-novatech-primary;
+  }
+
+  .badge {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-success {
+    @apply bg-novatech-success/20 text-novatech-success;
+  }
+
+  .badge-alert {
+    @apply bg-novatech-alert/20 text-novatech-alert;
+  }
+
+  .badge-info {
+    @apply bg-novatech-primary/20 text-novatech-primary;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2E86AB;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1f5673;
+}
