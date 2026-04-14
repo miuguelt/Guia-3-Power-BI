@@ -562,9 +562,10 @@ in
           {/* Video Tutorial */}
           <Card title="Video Guía" icon={<PlayCircle size={20} />} subtitle="Demostración paso a paso">
             <VideoTutorial 
-              title="HR Analytics con Power BI"
-              duration="22:30"
-              description="Análisis de headcount, costos de nómina, retención y KPIs de RRHH"
+              title="Dashboard de RRHH con Power BI"
+              duration="35:20"
+              youtubeId="0q3UhU0A3Ew"
+              description="KPIs de recursos humanos: rotación, headcount, engagement y NPS."
             />
           </Card>
 

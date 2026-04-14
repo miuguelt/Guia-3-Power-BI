@@ -234,9 +234,10 @@ const M3_DAX = () => {
               subtitle="Contexto de filtro explicado"
             >
               <VideoTutorial 
-                title="DAX: Entendiendo el contexto"
-                duration="6:20"
-                description="De las fórmulas básicas a CALCULATE"
+                title="Curso Completo de Power BI"
+                duration="2:30:00"
+                youtubeId="sjrlIAQnD8M"
+                description="DAX desde cero: medidas calculadas, columnas, funciones básicas y agregaciones."
               />
             </Card>
 

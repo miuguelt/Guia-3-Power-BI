@@ -212,9 +212,10 @@ const M4 = () => {
               subtitle="Diseño de dashboards"
             >
               <VideoTutorial 
-                title="Cómo elegir el gráfico correcto"
-                duration="5:30"
-                description="Guía visual de selección de gráficos"
+                title="Gráfico Circular, Columnas, Barras y Tablas en Power BI"
+                duration="15:30"
+                youtubeId="evtfeCJ-Fh4"
+                description="Tipos de visualizaciones básicas: gráficos circulares, columnas, barras y tablas. Cuándo usar cada uno."
               />
             </Card>
           </div>

@@ -3,6 +3,14 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [react(), tailwindcss()],
+    optimizeDeps: {
+        include: ['recharts', 'decimal.js']
+    },
+    build: {
+        commonjsOptions: {
+            transformMixedEsModules: true
+        }
+    },
     server: {
         port: 5173,
         open: true,

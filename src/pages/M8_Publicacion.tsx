@@ -179,9 +179,10 @@ const M8 = () => {
               subtitle="Publicación en la nube"
             >
               <VideoTutorial 
-                title="Publicando en Power BI Service"
-                duration="8:20"
-                description="De Desktop a la nube en minutos"
+                title="PUBLICAR UN INFORME EN POWER BI SERVICE"
+                duration="14:20"
+                youtubeId="LrQTAxJlJkc"
+                description="Publicación en Power BI Service: workspaces, compartir informes, configurar permisos y apps."
               />
             </Card>
 

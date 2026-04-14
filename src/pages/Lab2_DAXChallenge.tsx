@@ -444,9 +444,10 @@ RETURN
           {/* Video Tutorial */}
           <Card title="Video Guía" icon={<PlayCircle size={20} />} subtitle="Explicación detallada del patrón">
             <VideoTutorial 
-              title={`Reto ${activeChallenge + 1}: ${currentChallenge.title}`}
-              duration="12:30"
-              description="Explicación paso a paso del patrón DAX"
+              title="Excel DAX CALCULATE Function with Examples"
+              duration="28:40"
+              youtubeId="80IqPP-H7Lc"
+              description="Time Intelligence en DAX: YTD, MTD, SAMEPERIODLASTYEAR, DATESYTD y comparativas."
             />
           </Card>
         </div>

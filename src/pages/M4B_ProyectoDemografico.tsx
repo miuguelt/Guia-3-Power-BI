@@ -382,9 +382,10 @@ const M4B_ProyectoDemografico = () => {
         
         <Card title="Video Tutorial" icon={<PlayCircle size={18} />} subtitle="Proyecto demográfico paso a paso">
           <VideoTutorial 
-            title="Análisis Demográfico en Power BI"
-            duration="11:30"
-            description="Dashboard completo con datos mundiales"
+            title="Tutorial de Power BI: Análisis de Datos"
+            duration="25:20"
+            youtubeId="C8HatpMK9Hw"
+            description="Dashboard demográfico completo con mapas, filtros y análisis de población."
           />
         </Card>
       </Card>

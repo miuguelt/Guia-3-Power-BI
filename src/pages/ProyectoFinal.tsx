@@ -379,9 +379,10 @@ const ProyectoFinal = () => {
             subtitle="Walkthrough completo"
           >
             <VideoTutorial 
-              title="Proyecto Final: Guía completa"
-              duration="12:00"
-              description="De cero a dashboard profesional"
+              title="Proyecto Power BI End-to-End Completo"
+              duration="2:30:00"
+              youtubeId="sjrlIAQnD8M"
+              description="Caso completo desde importación de datos hasta publicación en Power BI Service."
             />
           </Card>
 

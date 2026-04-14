@@ -315,9 +315,10 @@ GROUP BY Categoria`}
 
             <Card title="Video Tutorial" icon={<Globe size={20} />}>
               <VideoTutorial 
-                title="Power BI Service Avanzado"
-                duration="25:30"
-                description="Workspaces, Dataflows, Datamarts y gobierno de datos en la nube"
+                title="Power BI DAX Functions Tutorial for Beginners"
+                duration="2:15:00"
+                youtubeId="QJw4HkagVWc"
+                description="Gateway de datos, refresh programado y configuración de actualización automática."
               />
             </Card>
 

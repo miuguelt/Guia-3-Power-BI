@@ -547,9 +547,10 @@ Clasificación = IF(Ventas[Ventas] > 200000, "Gran Venta", "Venta Regular")`,
       {/* Video Tutorial */}
       <Card title="Video Tutorial" icon={<PlayCircle size={20} />} subtitle="Laboratorio DAX guiado">
         <VideoTutorial 
-          title="Laboratorio DAX: 8 Estaciones"
-          duration="14:45"
-          description="Completa todas las estaciones con ejercicios prácticos"
+          title="Curso Básico de Power BI (Reporte completo)"
+          duration="1:45:30"
+          youtubeId="gLxp8NRmdZ0"
+          description="DAX avanzado, contexto de filtro, contexto de row y funciones CALCULATE, FILTER, ALL."
         />
       </Card>
 

@@ -215,9 +215,10 @@ const M7 = () => {
               subtitle="Análisis Pareto paso a paso"
             >
               <VideoTutorial 
-                title="Análisis 80/20 en Power BI"
-                duration="9:10"
-                description="Cómo identificar tus productos estrella"
+                title="Learn 80% of DAX in an Hour"
+                duration="52:30"
+                youtubeId="lD7TvkoQ6rY"
+                description="Parámetros What-If, análisis de escenarios y segmentación dinámica con DAX avanzado."
               />
             </Card>
 

@@ -392,9 +392,10 @@ gold_df.write.format("delta").mode("overwrite").save("/lakehouse/default/Tables/
 
             <Card title="Video Tutorial" icon={<Cloud size={20} />}>
               <VideoTutorial 
-                title="Microsoft Fabric: Arquitectura Moderna"
-                duration="32:45"
-                description="Lakehouses, Pipelines, Notebooks y AI en Power BI"
+                title="Complete DAX Course - From Basics to Advanced"
+                duration="3:30:00"
+                youtubeId="Z_sK10luXQI"
+                description="Microsoft Fabric: dataflows, data factory, lakehouse y arquitectura moderna de datos."
               />
             </Card>
 

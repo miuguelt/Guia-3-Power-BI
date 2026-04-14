@@ -749,9 +749,10 @@ in
           {/* Video Tutorial */}
           <Card title="Video Guía" icon={<PlayCircle size={20} />} subtitle="Demostración paso a paso">
             <VideoTutorial 
-              title="Marketing Analytics con Power BI"
-              duration="28:45"
-              description="ROI, análisis de embudo, comparación de canales y dashboards de marketing"
+              title="Marketing Analytics Dashboard en Power BI"
+              duration="38:10"
+              youtubeId="hB1TG5imZgs"
+              description="Cohortes, CAC, LTV, funnel de conversión y ROI de campañas."
             />
           </Card>
 

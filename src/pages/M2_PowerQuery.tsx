@@ -246,9 +246,10 @@ in
               subtitle="Transformaciones en vivo"
             >
               <VideoTutorial 
-                title="Power Query: Limpieza de datos reales"
-                duration="8:45"
-                description="Paso a paso con el dataset de NovaTech"
+                title="CURSO COMPLETO 2024 de Power BI (Proyecto Completo)"
+                duration="3:45:00"
+                youtubeId="hB1TG5imZgs"
+                description="ETL completo con Power Query: importar, limpiar, transformar y combinar datos de múltiples fuentes."
               />
             </Card>
 

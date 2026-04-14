@@ -217,9 +217,10 @@ const M6 = () => {
               subtitle="Principios de diseño BI"
             >
               <VideoTutorial 
-                title="Diseño profesional de dashboards"
-                duration="6:45"
-                description="De amateur a profesional: reglas de oro"
+                title="DAX CALCULATE Function Made Easy to Understand"
+                duration="12:20"
+                youtubeId="40xO1MD_CCs"
+                description="Diseño profesional de dashboards: temas, colores corporativos, tipografía y layouts efectivos."
               />
             </Card>
           </div>

@@ -218,9 +218,10 @@ const M5 = () => {
               subtitle="Interactividad avanzada"
             >
               <VideoTutorial 
-                title="Drill-through y Bookmarks"
-                duration="7:15"
-                description="Navegación profesional en dashboards"
+                title="Power BI Bookmarks Tutorial | Drillthrough, Selections"
+                duration="18:45"
+                youtubeId="X-k9RuEdfBs"
+                description="Navegación avanzada: bookmarks, drill-through, botones de acción y selecciones."
               />
             </Card>
           </div>

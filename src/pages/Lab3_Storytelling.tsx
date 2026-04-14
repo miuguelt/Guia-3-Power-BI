@@ -347,9 +347,10 @@ Necesitas:
           {/* Video Tutorial */}
           <Card title="Video Guía" icon={<PlayCircle size={20} />} subtitle="Técnicas de storytelling aplicadas">
             <VideoTutorial 
-              title="Data Storytelling: De datos a decisiones"
-              duration="22:15"
-              description="Marco narrativo, jerarquía visual y persuasión con datos"
+              title="Power BI - Storytelling con Datos"
+              duration="22:35"
+              youtubeId="-CDYIO77BcQ"
+              description="Narrativa efectiva con datos: diseñar dashboards que comunican historias claras."
             />
           </Card>
 

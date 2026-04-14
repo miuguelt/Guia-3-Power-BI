@@ -219,9 +219,10 @@ const Datasets = () => {
         {/* Video Tutorial */}
         <Card title="Video Tutorial" icon={<PlayCircle size={20} />} subtitle="Cómo trabajar con datasets">
           <VideoTutorial 
-            title="Importando y Analizando Datasets en Power BI"
-            duration="7:45"
-            description="Desde la descarga hasta el primer dashboard"
+            title="Importar Datasets en Power BI"
+            duration="20:15"
+            youtubeId="NI1udeBvlww"
+            description="Importación de datos desde múltiples fuentes: Excel, CSV, SQL, web y APIs."
           />
         </Card>
       </div>

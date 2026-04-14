@@ -151,9 +151,10 @@ const M0_Preparacion = () => {
               subtitle="Primeros pasos"
             >
               <VideoTutorial 
-                title="Instalación y configuración inicial"
-                duration="4:30"
-                description="Primer contacto con Power BI Desktop"
+                title="Cómo usar Power BI (Tutorial desde cero)"
+                duration="1:02:45"
+                youtubeId="pwJuFbyhZFE"
+                description="Curso completo de Power BI desde cero por DATDATA. Importación, modelo de datos, visualizaciones y publicación."
               />
             </Card>
 

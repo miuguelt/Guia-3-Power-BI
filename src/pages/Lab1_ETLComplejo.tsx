@@ -451,9 +451,10 @@ in
           {/* Video Tutorial */}
           <Card title="Video Guía" icon={<PlayCircle size={20} />} subtitle="Demostración paso a paso">
             <VideoTutorial 
-              title="ETL Avanzado en Power Query"
-              duration="18:45"
-              description="Merges, parámetros, manejo de errores y funciones custom"
+              title="Curso de Power BI (2025)"
+              duration="2:20:00"
+              youtubeId="vufMFnWpINo"
+              description="ETL avanzado: merge de fuentes Excel, SQL y web en Power Query. Transformaciones complejas."
             />
           </Card>
 

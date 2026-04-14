@@ -680,9 +680,10 @@ in
           {/* Video Tutorial */}
           <Card title="Video Guía" icon={<PlayCircle size={20} />} subtitle="Demostración paso a paso">
             <VideoTutorial 
-              title="Supply Chain Analytics con Power BI"
-              duration="25:15"
-              description="Análisis ABC, control de inventario, rotación y KPIs logísticos"
+              title="Curso Power BI - Análisis de Inventario"
+              duration="42:45"
+              youtubeId="KJ1c1Rz-zkU"
+              description="Supply chain dashboard: inventario, rotación de stock, ABC de proveedores."
             />
           </Card>
 
