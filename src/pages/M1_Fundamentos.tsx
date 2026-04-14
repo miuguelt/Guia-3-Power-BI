@@ -4,10 +4,12 @@ import { EvidenceChecklist } from '../components/ui/EvidenceChecklist'
 import { ModuleQuiz } from '../components/quiz/ModuleQuiz'
 import { VideoTutorial } from '../components/ui/VideoTutorial'
 import { ModuleHero } from '../components/module/ModuleHero'
+import { MicrosoftLearnCard } from '../components/ui/MicrosoftLearnCard'
 import { useModuleQuiz } from '../hooks/useModuleQuiz'
+import { useModulePrefetch } from '../hooks/useModulePrefetch'
 import { getModuleQuiz } from '../data/quizData'
-import { 
-  Lightbulb, Database, Star, GitMerge, 
+import {
+  Lightbulb, Database, Star, GitMerge,
   BarChart, PieChart, PlayCircle, Info,
   ArrowRight, CheckSquare, Layers, TrendingUp, Users, Calendar, MapPin, Package
 } from 'lucide-react'
@@ -223,6 +225,7 @@ const StarSchemaDiagram = () => {
 
 const M1_Fundamentos = () => {
   const { showQuiz, setShowQuiz, handleQuizComplete } = useModuleQuiz({ moduleId: 1 })
+  useModulePrefetch(1)
 
   return (
     <div className="p-8 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -292,6 +295,15 @@ const M1_Fundamentos = () => {
                 </ProTip>
               </div>
             </Card>
+
+            {/* Microsoft Learn - Refuerzo de Fundamentos */}
+            <MicrosoftLearnCard
+              title="🎓 Refuerza: Bloques de creación de Power BI"
+              description="Profundiza en los componentes esenciales de Power BI: visualizaciones, conjuntos de datos, informes y dashboards. Contenido oficial con ejercicios prácticos."
+              url="https://learn.microsoft.com/es-es/training/modules/get-started-with-power-bi/3-building-blocks-of-power-bi"
+              duration="20 min"
+              level="Principiante"
+            />
 
             <Card 
               title="Esquema Estrella (Star Schema)" 

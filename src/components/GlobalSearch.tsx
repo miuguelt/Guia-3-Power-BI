@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { Search, X, BookOpen, Database, FileText, FlaskConical, ChevronRight } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
+import { useDebounce } from '../hooks/useDebounce'
 
 // Tipos de contenido indexado
 interface SearchResult {
@@ -67,6 +68,7 @@ const typeLabels = {
 export function GlobalSearch() {
   const [isOpen, setIsOpen] = useState(false)
   const [query, setQuery] = useState('')
+  const debouncedQuery = useDebounce(query, 300)
   const navigate = useNavigate()
 
   // Abrir con Cmd/Ctrl + K
@@ -86,15 +88,15 @@ export function GlobalSearch() {
   }, [])
 
   const results = useMemo(() => {
-    if (!query.trim()) return []
-    
-    const searchTerms = query.toLowerCase().split(' ')
-    
+    if (!debouncedQuery.trim()) return []
+
+    const searchTerms = debouncedQuery.toLowerCase().split(' ')
+
     return contentIndex.filter(item => {
       const searchableText = `${item.title} ${item.description} ${item.tags.join(' ')}`.toLowerCase()
       return searchTerms.every(term => searchableText.includes(term))
     }).slice(0, 10)
-  }, [query])
+  }, [debouncedQuery])
 
   const handleSelect = (result: SearchResult) => {
     navigate(result.path)

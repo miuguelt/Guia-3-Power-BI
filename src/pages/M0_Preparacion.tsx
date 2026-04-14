@@ -5,6 +5,7 @@ import { EvidenceChecklist } from '../components/ui/EvidenceChecklist'
 import { ModuleQuiz } from '../components/quiz/ModuleQuiz'
 import { VideoTutorial } from '../components/ui/VideoTutorial'
 import { ModuleHero } from '../components/module/ModuleHero'
+import { MicrosoftLearnCard } from '../components/ui/MicrosoftLearnCard'
 import { useModuleQuiz } from '../hooks/useModuleQuiz'
 import { getModuleQuiz } from '../data/quizData'
 import { 
@@ -96,6 +97,15 @@ const M0_Preparacion = () => {
                 Utiliza el atajo <strong>Ctrl + F1</strong> para ocultar/mostrar la cinta de opciones y ganar más espacio de diseño.
               </ProTip>
             </Card>
+
+            {/* Microsoft Learn Integration */}
+            <MicrosoftLearnCard
+              title="🎓 Introducción oficial a Power BI"
+              description="Antes de continuar, completa el módulo oficial de Microsoft Learn. Aprenderás cómo funcionan conjuntamente las aplicaciones y servicios de Power BI, y crearás tus primeros objetos visuales."
+              url="https://learn.microsoft.com/es-es/training/modules/get-started-with-power-bi/"
+              duration="45 min"
+              level="Principiante"
+            />
 
             <div className="flex justify-center pt-8">
               <button

@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="apple-touch-icon" href="/icon-192x192.svg" />
 
     <!-- Primary Meta Tags -->
     <title>NovaTech BI — Aprende Power BI desde cero | Plataforma Educativa</title>
@@ -40,8 +44,8 @@
     <link rel="preconnect" href="https://rsms.me" crossorigin />
 
     <!-- Theme Color for Mobile Browsers -->
-    <meta name="theme-color" content="#2E86AB" />
-    <meta name="msapplication-TileColor" content="#2E86AB" />
+    <meta name="theme-color" content="#F59E0B" />
+    <meta name="msapplication-TileColor" content="#F59E0B" />
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://novatech-bi.edu/" />
@@ -84,5 +88,18 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(registration => {
+              console.log('SW registrado:', registration.scope);
+            })
+            .catch(error => {
+              console.log('SW registro falló:', error);
+            });
+        });
+      }
+    </script>
   </body>
 </html>

@@ -11,7 +11,9 @@ const AppLayout = () => {
 
   useEffect(() => {
     if (userId) {
-      loadFromBackend(userId)
+      loadFromBackend(userId).catch(() => {
+        // Silenciar error - localStorage funciona como fallback
+      })
     }
   }, [userId, loadFromBackend])
 

@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { MODULES, getModuleById } from '../data/moduleMeta'
 
 export interface ModuleProgress {
   id: number
@@ -26,34 +27,23 @@ interface ProgressStore {
   lastSynced: string | null
   syncError: string | null
 
+  // UI state
+  collapsedSections: string[]
+  toggleSection: (sectionId: string) => void
+
   setDisplayName: (name: string) => void
   syncToBackend: () => Promise<void>
   loadFromBackend: (userId: string) => Promise<void>
   clearSyncError: () => void
 }
 
-const initialModules: ModuleProgress[] = [
-  { id: 0, name: 'M0: Preparación', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 1, name: 'M1: Fundamentos', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 2, name: 'M2: Power Query', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 3, name: 'M3: DAX Esencial', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 4, name: 'M4: Visualizaciones Básicas', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 5, name: 'M5: Interactividad', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 6, name: 'M6: Diseño Profesional', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 7, name: 'M7: Análisis Avanzado', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 8, name: 'M8: Publicación', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 9, name: 'M9: Service Avanzado', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 10, name: 'M10: Fabric & AI', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 11, name: 'Proyecto Final', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 12, name: 'M3B: Laboratorio DAX', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 13, name: 'M4B: Proyecto Demográfico', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 14, name: 'Lab: ETL Complejo', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 15, name: 'Lab: DAX Challenge', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 16, name: 'Lab: Storytelling', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 17, name: 'Lab: RRHH Analytics', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 18, name: 'Lab: Supply Chain', completed: false, quizScore: null, evidenceChecked: false },
-  { id: 19, name: 'Lab: Marketing ROI', completed: false, quizScore: null, evidenceChecked: false },
-]
+const initialModules: ModuleProgress[] = MODULES.map(m => ({
+  id: m.id,
+  name: m.shortName,
+  completed: false,
+  quizScore: null,
+  evidenceChecked: false
+}))
 
 // Generate or retrieve user ID
 const generateUserId = (): string => {
@@ -73,6 +63,7 @@ export const useProgressStore = create<ProgressStore>()(
       syncStatus: 'idle',
       lastSynced: null,
       syncError: null,
+      collapsedSections: [],
 
       initModules: () => {
         set({ modules: initialModules })
@@ -177,6 +168,14 @@ export const useProgressStore = create<ProgressStore>()(
 
       clearSyncError: () => {
         set({ syncError: null })
+      },
+
+      toggleSection: (sectionId: string) => {
+        set((state) => ({
+          collapsedSections: state.collapsedSections.includes(sectionId)
+            ? state.collapsedSections.filter(id => id !== sectionId)
+            : [...state.collapsedSections, sectionId]
+        }))
       }
     }),
     {
